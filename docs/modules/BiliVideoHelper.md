@@ -13,6 +13,7 @@ B站视频助手
 
 ## 介绍
 BiliVideoHelper 用于识别前台 B 站网页端、桌面端或 SMTC 会话中的视频，查询并显示视频数据。
+首次获取视频数据期间，灵动岛的等待进度随时间先快后慢地逼近完成，请求结束后收尾。
 未登录 B 站时，视频统计和评论内容使用游客请求；不轮询个人点赞、投币、收藏状态，也不补查评论用户与自己的关系，不自动加载需要登录的字幕元数据。搜索时跳过导航认证请求，使用网页搜索后备。登录状态判断同时检查必要 Cookie 值是否非空；退出登录不会被误判为取消点赞或收藏，也不会触发相关三连通知。
 开启 Danmaku Sync 后，模块会在 BiliChatter 的 Output Directory for Video Helper 中查找当前视频分P的 BVID_CID.xml；如果文件不存在或无法解析，会自动调用 BiliChatter 下载对应 CID 的弹幕，各分P缓存互不覆盖。
 字幕输出到 Island 并与通知同时显示时，上下常驻字幕区域与普通歌词共用布局，不依赖 Better Lyrics 是否开启，避免通知顶部空白过多或与字幕挤在一起。
@@ -91,6 +92,7 @@ Danmaku Sync 使用 BiliChatter.Output Directory for Video Helper 作为缓存�
 Island 字幕拥有灵动岛显示权时，Better Lyrics 不会覆盖字幕或重新发送暂停歌曲的同一句歌词，也不会重置音乐桌面歌词的滚动动画。字幕的时长、逐字进度和译文独立于歌曲歌词；退出字幕 Island 模式只清理字幕，不清理 Karaoke 的歌曲内容。
 提供视频歌词时，在 Better Lyrics 的 Display Components 中选择 Desktop Lyrics，即可按视频时间轴显示歌词及前后句。字幕选择 Desktop Lyrics 时无需开启 Better Lyrics；两类视频时间轴均跟随视频暂停和跳转，译文更新不会重新触发当前句滚动。视频来源结束后恢复 Better Lyrics 的桌面歌词输出。
 Always Sync 会在当前视频会话可用且 SMTC 正在播放时推送弹幕；Sync In Background 只在前台不是 B 站相关窗口时推送。
+视频暂停后停止推送新弹幕，当前同步弹幕立即开始 3 秒淡出，滚动及反向弹幕继续移动；期间恢复播放会恢复尚未消失弹幕的不透明度，完全淡出后移除。
 当当前视频时间轴后续没有弹幕时，Danmaku Sync 会静默结束本轮 AutoDanmaku，不再发送模块关闭提示。
 
 ## 相关命令

@@ -25,8 +25,12 @@ Typewriter（打字机）用于自动帮你输入段落。
  说明：用于控制文本可读性。默认字号 45 适合多数分辨率；高分屏可适当加大，低分辨率建议减少以免拥挤。
 - HUD Progress Style（进度条 HUD 风格）
  类型：枚举；默认："Bottom Bar"
- 说明：这是选项型配置。默认值 Bottom Bar 一般更稳妥；建议按使用场景逐个试用，而不是一次性切换多项。
+ 说明：选择进度的展示位置或形式；Bottom Bar 的线条外观由 HUD Progress Bar Style 设置。
  可选：Off（关闭）；Bottom Bar（底部条）；Mouse Percentage（鼠标百分数）；Rainbow Giant（彩虹巨型）
+- HUD Progress Bar Style（HUD 进度条样式）
+ 类型：枚举；默认：免费版 Classic，专业版 M3 Wavy (PRO)
+ 说明：在 HUD 开启且 HUD Progress Style 为 Bottom Bar 时显示。M3 Wavy 采用圆头波浪线与柔和发光，进度数据居中显示在线条上方。
+ 可选：Classic（经典）；M3 Wavy (PRO)（M3 波浪，专业版）
 - HUD Window Highlight（窗口高亮 HUD）
  类型：布尔；默认：true
  说明：用于指定模块实际作用对象。建议先对单个目标测试通过，再扩大到多目标，降低误操作风险。

@@ -13,13 +13,20 @@
 
 ## 介绍
 BetterLyrics（更好的歌词）用于识别歌词并以更好的方式显示。
-客户端启动后首次使用 Hook Render，或刚切换到该模式时，如果没有找到音乐软件的桌面歌词窗口，会提示先开启桌面歌词；窗口放在任意位置即可，无需摆放在特定区域。
+Island、Desktop Lyrics、Particle Lyrics 和 Fancy Text 可使用真实字词时间。Word Timing 分组可开关查找、多选网易云 YRC、AMLL TTML、QQ QRC、酷狗 KRC 和波点 AWLRC，并调整匹配门槛与请求超时。查找会核对歌曲 ID 与当前歌名、歌手，兼容副标题和常见空格差异；AMLL 未收录的歌曲会继续尝试其他已选来源。使用 /betterlyrics status 可查看来源错误、匹配候选分数及当前歌词文本未能映射时的详情。
+Hook Render 与 Driver+ 断连回退也可通过播放器标题中的歌名、艺人查找逐字歌词。缺少播放时间轴时自动计时，收到歌词后校准到对应位置；重复歌词结合预期时间与前后句匹配，后续歌词可纠正重复段落的歧义。计时超过歌词末尾后收到开头歌词时自动识别单曲循环。仅靠歌词无法准确感知暂停，恢复收到歌词后继续校时。非 Driver 歌词路径关闭逐字查找或暂无可匹配数据时，四个组件直接完整显示歌词。
+常规匹配失败时，默认核对最接近版本的歌词，待实际播放的三句不同歌词完全匹配后启用逐字时序，制作信息与标点不参与核对。Island 译文按原句总时长线性推进，挂钩模式下重复歌词按不同播放位置分别显示为桌面歌词行。同歌搜索至少间隔一分钟；收到纯音乐提示后停止该曲逐字查找，切歌后恢复。
+Driver+ 同时使用 Driver 与 Hook Render。驱动歌词缺失、无法读取、误判为纯音乐、当前显示作曲或编曲等制作信息、歌词行数明显少于当前歌曲累计收到的挂钩歌词，或驱动断连时，优先使用有效挂钩歌词；仍无有效歌词时按 Driver Fallback Search 设置回退 API 搜索。挂钩渲染需要网易云音乐开启桌面歌词。
+客户端启动后首次使用 Hook Render、Driver+，或刚切换到这些模式时，如果没有找到音乐软件的桌面歌词窗口，会提示先开启桌面歌词；窗口放在任意位置即可，无需摆放在特定区域。
 切歌时只清除歌名语言缓存，不再在切歌通知路径同步访问语言识别接口；使用默认异步 OCR 时，由 OCR 任务在实际需要时识别并缓存。Driver 歌词获取后的时间轴解析在后台共享锁之外完成，避免切歌清理歌词时等待整首歌词解析。
 
 
 ## Driver (PRO) 与 Island 显示
 Driver (PRO) 模式会按当前歌曲 ID 与歌曲标题维护独立歌词时间轴；当切歌、Hook 曲目变化或当前歌曲没有可用歌词时，会清空旧时间轴和 Island/Karaoke 运行态，避免上一首歌的歌词继续按时间轴重播。
-从 OCR、Hook Render 或 SMTC 切换到 Driver (PRO) 时，会主动刷新当前歌曲信息；如果暂时没有歌曲 ID，会后台解析当前歌名并在解析完成后继续拉取歌词。
+从 OCR、Hook Render 或 SMTC 切换到 Driver (PRO) 时，会主动刷新当前歌曲信息；如果暂时没有歌曲 ID，会后台解析当前歌名并在解析完成后继续拉取歌词。歌曲信息查询异常时会跳过无效结果，已有有效匹配仍可用于获取歌词。
+
+SMTC 歌曲匹配兼容逗号、斜杠、顿号等艺人分隔方式、艺人顺序、全角字符和特殊空格。匹配分数达到设置门槛即可通过，艺人门槛设为 0 时不限制艺人分数；组合搜索未找到合格歌曲时，自动尝试主艺人及仅歌名搜索，最终仍按原歌曲信息筛选。
+QQ 音乐等播放器低频更新 SMTC 进度时，歌词仍连续推进；暂停时冻结进度，恢复后立即续播，拖动进度条或单曲循环时跟随新位置。Island 的 Lyric Per-Char State (PRO) 也可用于 SMTC、Hook Render 等非 Driver 模式。
 当 Island/Karaoke 使用 Manual 或 Driver+ 译文来源时，BetterLyrics 会后台预取缺失译文；网络异常时会自动限制并发和重试频率，避免反复请求翻译接口。Components Translation 决定哪些输出组件使用译文，Translation Language 决定目标语言；Island 的手动翻译不会自动影响未选中的 Fancy 等组件。
 Display Mixed Mode 开启且 Island 模块开启时，BetterLyrics 会同时维护灵动岛的正常歌词显示，并使用原有随机混合输出；此时 Display Components 与 Components Translation 被隐藏且不参与输出。选择 Bar Graph、Island 或 Karaoke (PRO) 时会自动启用对应模块。Karaoke 在 BetterLyrics 的 SMTC 模式下依据 BetterLyrics 当前选中的 SMTC 会话状态判断是否暂停。
 Desktop Lyrics 显示组件的详细设置已移至独立的 [Desktop Lyrics（桌面歌词）模块](./DesktopLyrics.md)。手动启用该模块会自动勾选 Display Components 中的 Desktop Lyrics，并保留其他已选组件，不再因此前未勾选而立即关闭；取消勾选时仍会关闭不被视频字幕使用的桌面歌词。在 Render 栏中，Desktop Lyrics 位于 Karaoke 上方。
@@ -37,6 +44,24 @@ Display Components 新增 **Particle Lyrics (PRO)**，选择后自动开启位�
 使用 Jieba 分词模式时，首次实际分词会自动下载内置 CppJieba 扩展。下载期间暂用双字切分，安装后后续处理自动使用扩展词典；临时切分不会写入歌词分词缓存。已安装后可离线分词。
 
 ## 配置项
+- Word Timing Enabled（逐字时序查找）
+ 类型：布尔；默认：true
+ 说明：联网查找当前歌曲的原生逐字歌词，成功后用于 Island、Desktop Lyrics、Particle Lyrics 和 Fancy Text；同时复用完整歌词进行纠错、补齐 Driver 缺失的逐行歌词，并在无驱动时及时提供 Desktop Lyrics 后续句。
+- Word Timing Sources（逐字时序来源）
+ 类型：多选；默认：全部
+ 可选：NetEase YRC、AMLL TTML、QQ QRC、Kugou KRC、Bodian AWLRC。只请求已选来源。
+- Word Timing Verify Closest Lyrics（核验最接近版本歌词）
+ 类型：布尔；默认：true
+ 说明：常规匹配失败时获取最接近的版本，待实际播放的三句不同歌词完全匹配后启用；忽略制作信息与标点，可在状态命令中查看核验进度。
+- Word Timing Title Match / Artist Match / Total Match (0~100)
+ 类型：数值；默认：90 / 0 / 85
+ 说明：跨平台歌曲匹配的标题、歌手和总分门槛。同歌副标题及协作歌手译名差异会参与归一化；版本与时长仍单独检查，降低分数门槛后仍可能被过滤。
+- Word Timing Duration Tolerance (ms)
+ 类型：数值；默认：5000
+ 说明：当前歌曲与候选均有时长时，允许相差的毫秒数；歌曲 ID 错配时先核对歌名与歌手，再使用已确认歌曲的时长。不同演唱版本仍会过滤。
+- Word Timing Connect Timeout / Request Timeout (ms)
+ 类型：数值；默认：8000 / 15000
+ 说明：连接和单次请求的等待上限，请求超时后继续尝试其他已选来源。
 - Async（异步）
  类型：布尔；默认：true
  说明：用于控制是否异步处理。默认值 true 通常能减少主线程卡顿；若你遇到并发相关问题，可回退到更保守设置测试。
@@ -44,7 +69,7 @@ Display Components 新增 **Particle Lyrics (PRO)**，选择后自动开启位�
 - Basic Mode（基本模式）
  类型：枚举；默认："Hook Render"
 说明：基本模式，决定歌词获取方式。
- 可选：Driver (PRO) （驱动（专业版））；Hook Render（挂钩渲染）；SMTC；OCR
+ 可选：Driver（驱动）；Driver+（增强驱动）；Hook Render（挂钩渲染）；SMTC；OCR
 
 - GDStudio Lyrics Fallback Enabled（启用 GD 音乐台歌词后备）
  类型：布尔；默认：false

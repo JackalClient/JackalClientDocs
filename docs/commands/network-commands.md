@@ -167,6 +167,18 @@
 网易云音乐相关命令。
 :::
 
+## 查看歌词状态（`/betterlyrics status`）
+
+```bash
+/betterlyrics status
+/betterlyrics stat
+/betterlyrics st
+```
+
+显示当前歌词模式、歌曲匹配与播放状态，以及逐字查找开关、已选来源、实际来源、来源歌曲 ID、加载结果、计时行数和片段数、文本映射计数、最近一次映射失败详情与播放时钟。逐字获取失败时可查看候选数量、歌名与歌手分数、时长和具体过滤原因；AMLL 的 not indexed 表示社区数据库未收录该歌曲。
+Hook Render 与 Driver+ 回退还会显示手动计时状态、重复歌词候选数量及自动识别的单曲循环次数。
+最接近版本等待核实时显示已完全匹配的不同歌词句数；识别到纯音乐提示后显示停止查找的原因。
+
 ## 导出当前歌曲字幕（`/betterlyrics export/exportraw <format> [path=output/Subtitles...]`）
 
 ```bash

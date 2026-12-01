@@ -15,6 +15,11 @@
 在线数据：使用 Ricochesta `data` 中的 `IslandLyricsKeywordColors.txt`，每次客户端启动均尝试更新至 `output/Cache/ModuleMetadata`；内容未变化时不重复写入，断网或更新失败时继续使用已有有效缓存。以后优先修改并发布云控文件，不要恢复旧 assets 副本。本地下载缓存采用 deflate256 `japanese` 字母表和 `JP:` 标记保护，客户端自动解码，旧明文缓存自动迁移并保留修改时间；云端源文件仍维护为 UTF-8 明文，不要直接编辑本地密文缓存。
 
 Island（灵动岛）用于显示一个酷炫的灵动岛。
+模块切换通知优先显示对应模块的专属图标；通知标题与模块英文原名、当前显示名称或中文译名完全一致时，也会显示对应模块图标。图标尚未提供或获取失败时沿用原通知图标，此规则独立于 GUI 的 Module Icon Display 设置。
+BetterLyrics 开启 Word Timing 且当前歌曲成功加载原生逐字数据后，歌词按真实字词时间推进，Lyric Per-Char Progress Compensation 自动停用。
+Lyric Per-Char State (PRO) 可用于 Driver、Hook Render、SMTC 等模式；选择 Animation、Tint 或 Fade 后，跟随当前可用的歌词时序。
+Hook Render 与 Driver+ 断连回退也可按歌曲标题查找逐字歌词，并根据收到的歌词校准自动计时；非 Driver 歌词路径暂无可匹配的逐字数据或关闭查找时直接完整显示。
+执行命令、GALOptions 生成回复及 BiliVideoHelper 首次获取视频数据时，等待进度随时间先快后慢地逼近完成，任务结束后到达 100%。这是等待动画，实际任务进度以任务自身提供的数据为准。
 背景阴影跟随 GUI 的 `Shadow Rendering Method`。新增默认方式 `Smooth`，以连续渐变替代叠加描边，改善浅色背景下明显的放射状纹路与横线；`Old`、`Outdated`、`New` 均保留。已有 Profile 不会强制切换，需要体验新效果时手动选择 `Smooth`。
 适合在日常管理与自动化场景中按需启用。
 初次使用可优先调整：Sync Status、Idle Components、Diversify Notify Icons。
@@ -36,6 +41,10 @@ BetterLyrics 的 Mixed 显示模式也会作为灵动岛歌词来源处理，在
 Bili Video Helper 使用 Island 显示字幕时会独立占用岛内歌词区域，Better Lyrics 的普通输出、Mixed 输出及暂停歌曲的重复恢复不会覆盖字幕。字幕时长、逐字进度与译文独立读取视频时间轴；字幕刷新不影响 Desktop Lyrics 的歌曲滚动动画，退出字幕显示也不会清理 Karaoke 的歌曲内容。
 
 ## 配置项
+- Progress Bar Style（进度条风格）
+ 类型：枚举；默认：免费版 Classic，专业版 M3 Wavy (PRO)
+ 说明：控制任务进度和通知倒计时的进度线。M3 Wavy 带柔和发光，沿用通知类型颜色和 Flow 配色；通知倒计时结束后保留轨道，随该条通知的文字一起淡出。
+ 可选：Classic（经典）；M3 Wavy (PRO)（M3 波浪，专业版）
 Idle Status Bar 的图标、文本和分隔符共用同一套测量与绘制布局；图标按字号与 Icon Scale 等比缩放，不再重复乘以字号缩放。显式空格予以保留，缺少空格的图文交界自动补齐间隔，末尾图标不额外占用尾部间距，避免时钟刷新、内容折叠或缩放后出现拥挤与两侧留白失衡。
 混排文字使用与实际 raylib 绘制相同的字体测量，不再使用全局 MSDF 度量替代 raylib 字体的实际字宽；字宽向上取整，绘制时显式使用当前行字号，避免启用 MSDF 或调整 Icon Scale 后文字、分隔符与图标互相覆盖。
 

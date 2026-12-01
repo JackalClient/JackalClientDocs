@@ -2,6 +2,28 @@
 
 > 本页由 `test/COMMANDS.txt` 自动拆分生成。
 
+## 音视频处理与音乐转换
+
+`/ffmpeg [arguments...]`、`/ffprobe [arguments...]`、`/ffplay [arguments...]` 使用 [FFmpeg 模块](../modules/FFmpeg.md)配置的程序路径。可以填写本机程序，或安装 ffmpeg 扩展后自动填充。参数原样传递，路径含空格时加双引号。
+
+```text
+/ffmpeg -i "D:\Music\input.wav" "D:\Music\output.mp3"
+/ffprobe -show_format -show_streams "D:\Music\input.mp3"
+/ffplay "D:\Music\input.mp3"
+```
+
+安装并启用对应扩展后，可运行：
+
+```text
+/ncmdump "D:\Music\song.ncm"
+/ncmdump -d "D:\Music" -r
+/qmcdump "D:\Music\song.qmcflac" "D:\Music\song.flac"
+/kgm-decoder -k "D:\Music\song.kgm"
+/kgmdecoder -r -k "D:\Music"
+```
+
+qmcdump 支持旧版 qmcflac、qmc0、qmc3；省略输出路径时写入输入所在目录，目录模式不递归，保留已有输出文件。kgm-decoder 的 `-k` 保留源文件，使用前请先备份源文件。更多 ncmdump、kgm-decoder 参数可通过各自的 `--help` 查看。
+
 ## 枚举当前目录文件（`/ls`）
 
 ```bash

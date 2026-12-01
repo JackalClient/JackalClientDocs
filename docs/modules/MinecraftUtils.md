@@ -19,6 +19,7 @@ MinecraftUtils（MC功能）用于一些MC上的实用功能。
 专业版的 PlayerList 启用时会自动启用 MinecraftUtils 和 Log Parser Utilities，从同一日志解析流程追踪玩家加入、离开和死亡。名单按 Minecraft 实例隔离，切换服务器或断开连接时清空；死亡检测复用 AutoL 的普通检测规则，但不要求 AutoL 开启，也不受 Detect Kills 或 Detect Speak 模式影响。
 适合键鼠行为控制、输入增强和自动化操作场景。
 首次附加到已在世界中的游戏时，还会限量检查 latest.log 最后 256 KiB 的进出世界及连接记录，仅恢复连接状态，不重放历史聊天、胜负通知、音乐或自动操作。已保存的实例直接恢复原状态并从已处理日志位置续读。渲染线程的 Stopping worker threads 仅表示渲染工作线程停止，不再当作断线或离开世界。
+开启日志解析后会直接识别当前前台的 Minecraft，无需先切走再切回。InGame Renderer 已连接并确认目标为 Minecraft Java 版时，优先将该游戏作为活动实例；缺少实例记录时自动注册，供 AutoL、KillEffects 和会话统计等功能使用。
 PlayerList 的 Filter Player Names 默认开启，复用本模块的无效名称判断，排除系统提示等误识别项；保留本人，也不使用 AutoL 专属的发送目标排除或黑名单。疑似作弊者名称判断则读取 Ricochesta 的 `data/MinecraftHackerNamePatterns.json` 正则列表，启动时更新；失败保留有效缓存，无有效数据才使用旧版判断。
 初次使用可优先调整：Key Input Method、Log Parser Notify、Log Parser Update Cooldown (ms)。
 
@@ -127,7 +128,7 @@ AutoL、KillEffects 与本模块的死亡日志解析统一使用云控 `Minecra
  说明：用于选择结果反馈方式。默认值 false 适合大多数场景；若你不想打扰可改为更安静的输出方式。
 - Log Parser Save Data（保存日志解析数据）
  类型：布尔；默认：true
- 说明：开启后把实例数据保存到 Records.json，包括玩家名、服务器地址、世界、场景、连接状态及已处理日志进度。重启时校验 PID、进程创建时间和日志路径，自动恢复仍在运行的实例，无需重新切回游戏前台，并从保存位置继续解析后续日志和触发事件。已退出或 PID 被复用的实例不恢复。首次需要使用更新后的客户端正常保存一次，旧记录没有完整恢复信息。
+ 说明：开启后把实例数据保存到 Records.json，包括玩家名、服务器地址、世界、场景、连接状态、活动实例及已处理日志进度。重启时校验 PID、进程创建时间和日志路径，自动恢复仍在运行的实例与上次活动会话，无需重新切回游戏前台，并从保存位置继续解析后续日志和触发事件。关闭模块或日志解析再开启时也会恢复保存的实例。已退出或 PID 被复用的实例不恢复。首次需要使用更新后的客户端正常保存一次，旧记录没有完整恢复信息。
 - Music Box Enabled (PRO)（启用音乐盒，专业版）
  类型：布尔；默认：false。依赖 Log Parser Utilities，独立于 Notify Game Results 的通知方式；免费版不执行音乐播放。
 - Music Box Stop Mode（音乐停止模式）

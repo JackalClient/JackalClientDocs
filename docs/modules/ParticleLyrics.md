@@ -9,6 +9,7 @@
 - 配合模块：BetterLyrics；联网需求取决于歌词来源
 
 ## 使用
+原文逐字动画支持 BetterLyrics 提供的网易云 YRC、AMLL TTML、QQ QRC、酷狗 KRC 和波点 AWLRC，按真实字词起点触发，词内字符略微错开，相邻词的入场与汇聚可以重叠，持续时间沿用用户设置。Enter Animation 为 Off 时仍按逐字时间汇聚。原生逐字数据优先于 Enter Animation Progress Mode 和进度偏移；来源分行不同可跨行衔接。Hook Render 与 Driver+ 断连回退可按歌词校准自动计时；非 Driver 歌词路径缺少可匹配的逐字数据或关闭查找时直接完整显示，Driver 与视频来源保留原有后备动画。
 
 开启 BetterLyrics 后，在 Display Components 中选择 **Particle Lyrics (PRO)**，会自动开启本模块；也可以直接开启 ParticleLyrics，自动勾选该组件并保留其他展示方式。取消组件选择或关闭本模块即可停止粒子显示。Display Mixed Mode 开启时沿用混合输出。
 
@@ -91,7 +92,7 @@ Enlarge 在两种进度模式下均从整段歌词的同一个锚点以 EaseOutC
 
 Enter Animation Duration 始终表示每个字符的完整入场时长，不随字符数量或短句自适应压缩。普通模式让相邻字符稍微错时、重叠入场；进度模式按原歌词时间轴确定各字符开始入场与汇聚的时刻，持续时间仍使用 Duration，因此不同字符及连续短句的动画时间段可以重叠。Enter Animation Progress Offset 为正值时会提前字符入场，并让下一句在自身时间点之前开始准备和汇聚，避免句首字符直接跳过入场；负值则延后。读取不到时长时使用普通重叠入场。
 
-Adaptive Lyric Timing 仅加快短句的粒子转场，适用于 Driver、SMTC 等能提供当前句时长的来源。字符入场阶段的汇聚至少覆盖设定的入场时长，打散阶段不消耗后续字符的入场时长。较长的 Duration 可能延续到本句末尾之后，此时新旧歌词会短暂同屏，各句完成必要的入场与停留后再依次退场。Enter Animation 为 Off 时隐藏入场时长与进度模式。
+Adaptive Lyric Timing 加快缺少原生逐字数据时的短句转场，适用于 Driver、SMTC 等能提供当前句时长的来源；汇聚时长最低保留常规值的 65%，避免快歌词突然加速。原生逐字模式保持设定的汇聚速度。字符入场阶段的汇聚至少覆盖设定的入场时长，打散阶段不消耗后续字符的入场时长。较长的 Duration 可能延续到本句末尾之后，此时新旧歌词会短暂同屏，各句完成必要的入场与停留后再依次退场。Enter Animation 为 Off 时隐藏入场时长与进度模式。
 
 ## 鼠标、菜单与暂停
 

@@ -36,6 +36,9 @@ Notification（通知）用于控制客户端的通知。
 - `Easing Exit End Offset X/Y`：设置出场终点相对所选端点的水平和垂直距离，默认均为 `18`。
 
 - `Solstice Fill Opacity (0~1)`：设置 Solstice (PRO) 动态填充部分的不透明度，默认为 `0.5`。
+- `Solstice Fill Color Mode`：Solstice 填充模式，可选 Single、Gradient、Neverlose Theme、Flow，默认 Flow。Flow 跟随 Shader 的流动主题及参数。
+- `Solstice Fill Color 1`：默认橙色，仅 Single 或 Gradient 显示；支持颜色预设、RGBA 与 Sin。
+- `Solstice Fill Color 2`：默认红色，仅 Gradient 显示，作为渐变终点；支持颜色预设、RGBA 与 Sin。
 - `Solstice Background Opacity (0~1)`：设置 Solstice (PRO) 黑色背景的不透明度，默认为 `0.9`。
  
 - Override Notify When Hidden（隐藏时用什么代替普通通知）
@@ -130,7 +133,7 @@ Notification（通知）用于控制客户端的通知。
  说明：调试功能。是否通知贴图加载事件。
 - Notify Device Changes（通知设备切换）
  类型：枚举；默认："Audio Device"
- 说明：是否通知系统设备切换事件。选择`Audio Device`时，会在计算机切换音频设备时通知你。
+ 说明：是否通知系统设备切换事件。选择`Audio Device`时，默认输入或输出音频设备发生切换后显示提醒，同一设备的重复切换事件合并为一次通知。
  可选：Off（关闭）；Audio Device（音频设备）；All（所有）
 - Sound（通知音效）
  类型：布尔；默认：true
@@ -162,6 +165,7 @@ Notification（通知）用于控制客户端的通知。
  说明：是否在 `Arraylist` 中隐藏该模块。
  
 ## 历史更新
+- 修复切换默认音频设备时连续弹出多条相同通知的问题，保留实际切换输入、输出设备时的提醒。
 - 47. 现在 Notification 的 Notify AntiSpam 已默认开启，作用是防止通知刷屏。
 - 50. 为 Notification 添加配置项：
 - 37. 将 TimeDisplay 模块的配置 Half Hour Notify 改为 Half Hour Notification，且可以选择以下选项：

@@ -30,6 +30,8 @@ Strict 支持 `/mclog setname <name>` 手动设置的用户名，与 AutoL 共�
 
 连杀按 Minecraft 实例隔离，不写入累计击杀缓存。任意加入世界、离开世界、断线、日志重置、胜利、失败或本人死亡时归零；同一服务器内重进世界的 `Started ... worker threads` / `Stopping worker threads` 日志也会清零，不要求再次出现 `Connecting to` 或命中自定义世界模板。检测到胜利或失败后立即清零，不受胜负通知开关和通知冷却影响。模块重新启用或切换本人用户名也会重新计数。普通场景变化本身不清零。重复消息只计一次，挖床与队伍淘汰不计为击杀。
 
+启用 InGame Renderer 并在 Jackal HUD 中勾选 Kill Effects 后，击杀指示器可直接显示在游戏内，支持骷髅与 Valorant 皮肤的动画、粒子、位置、缩放及透明度。旧档案会补齐 Kill Effects 候选项，原先全选 HUD 的档案自动勾选，部分勾选的档案需手动启用。
+
 ## 效果与指示器
 
 `Effects` 置顶，为多选 combobox：Kill Indicator、Sound、Notify (PRO)、Command (PRO)。默认选中前两项。只有选择对应效果后才显示附属选项。

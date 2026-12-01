@@ -265,14 +265,14 @@ SC 控制台边框按标题和最长正文行的终端显示列宽生成，中�
  可选：Off；Block；Filtered；Replace (Unsafe)
 - Remote Execution (Riskful)（远程执行，有风险）
  类型：枚举；默认："Disabled"
- 说明：允许直播弹幕触发远程命令执行。该能力风险很高，只有明确需要并已配置白名单、权限策略和测试房间时才应开启。
+ 说明：选择 `Wormwake` 后允许直播弹幕触发远程命令执行，兼容旧档案中的 `Wormwaker`。该能力风险很高，建议选择 `Only Admin` 并配置可信昵称后，用 `/test` 确认执行结果。New 接收方式要求弹幕携带有效用户身份。
  可选：Disabled；Wormwake
 - Remote Execution Username Whitelist (Sep with Semicolon)（远程执行用户名白名单，用分号分隔）
- 类型：文本；默认："Wormwaker;Worrnwaker"
- 说明：允许触发远程执行的用户名列表。即使开启远程执行，也应只放可信账号。
+ 类型：字符串列表；默认：Wormwaker、Worrnwaker
+ 说明：远控管理员的直播昵称列表，按大小写精确匹配，兼容旧档案的分号分隔文本。`Only Admin` 仅允许名单内用户执行；`Admin & Normal` 为名单内用户授予完整客户端命令权限。房管身份及 IRC 管理员身份与此名单分别设置。
 - Remote Execution Privileges Policy（远控权限策略）
  类型：枚举；默认："Admin & Normal"
- 说明：决定远程执行命令以管理员权限还是普通权限处理。`Everyone Admin` 风险最高；`Only Admin` 最保守；默认让白名单用户使用管理员权限、其他允许用户使用普通权限。
+ 说明：决定远控的客户端命令权限。`Everyone Admin` 为所有用户授予完整命令权限，风险最高；`Admin & Normal` 为白名单用户授予完整命令权限，其他用户仅能使用普通用户命令；`Only Admin` 仅接受白名单用户；`Everyone Normal` 对所有用户均仅开放普通用户命令。建议使用 `Only Admin`。
  可选：Everyone Admin；Admin & Normal；Only Admin；Everyone Normal
 - Remote Execution Display（是否显示远程执行信息）
  类型：布尔；默认：false

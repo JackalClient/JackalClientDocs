@@ -52,6 +52,8 @@ Codex 操作器
 
 ## 通知与 HUD
 
+`HUD Progress Bar Style` 可选择 `Classic` 或 `M3 Wavy (PRO)`，免费版默认 Classic，专业版默认 M3 Wavy。开启 HUD 倒计时进度时可调整该选项；波浪进度线带柔和发光。批准倒计时结束后，文字与进度条保持最后显示状态并一起淡出，鼠标避让也作用于整条进度线和轨道。
+
 `Notify Capture` 和 `Notify Approval` 支持 `Off`、`Notify`、`Chatter`、`WinToast`、`Actionbar`。HUD 支持颜色、缩放和相对坐标配置；Chain、Simulation 及开启 `Set Foreground Window` 的 WMessage 共用批准倒计时、输入空闲等待和进度条配置。输入等待 HUD 显示 `Input Idle Delay (s)` 的剩余空闲等待时间，进度条随该时间缩短；再次输入时重置空闲等待进度，等待结束后恢复显示批准倒计时进度，等待期间批准倒计时保持暂停。`Fullscreen Actions` 的隐藏 HUD 选项仅在当前前台窗口为全屏时生效。
 
 HUD 在空闲状态下自动隐藏；显示与隐藏之间使用 500 毫秒淡入淡出。开启 `HUD Give Way to Mouse` 后，鼠标移入 HUD 区域时整体不透明度平滑降低至 20%；WMessage 模式下，当前前台窗口已经是目标时，按键提示会改为移除目标窗口。按键提示现在使用前景色填充的紧凑矩形徽章，徽章内文字字号为原来的 50%，右侧描述文字保持原字号。开启重试后，WMessage 的中间失败会短暂显示终端编号和尝试次数。

@@ -12,7 +12,9 @@
 - 版本属性：普通可用；带 PRO 标记的来源或效果需要 PRO
 
 ## 介绍
-Desktop Lyrics 是 Better Lyrics 的桌面歌词输出组件。可直接启用本模块，自动在 Better Lyrics 的 Display Components 中勾选 Desktop Lyrics 并保留其他组件，也可先从 Better Lyrics 选择该组件；位置、动画、逐字效果、颜色和译文布局始终在本模块调节。Driver (PRO) 与 SMTC 模式会提供历史句和后续句；OCR 与 Hook Render 仅显示当前句和历史句。HudEditor 可拖动位置并缩放。
+当前句的逐字效果可跟随 BetterLyrics 中选定的网易云 YRC、AMLL TTML、QQ QRC、酷狗 KRC 和波点 AWLRC，在拖腔和词间停顿时保留真实节奏。Karaoke 在整词内连续扫色；Per-Char Progress Compensation 同样作用于原生逐字歌词，并以首个有效歌词字符的开始时间为锚点调整推进速度。切句滚动期间，上一句会在滚动时长内平滑补至句尾。使用 /betterlyrics status 可查看实际加载来源与失败原因。
+Hook Render 与 Driver+ 断连回退也支持逐字查找和按歌词校准的自动计时，跳转后结合重复歌词的前后句重新定位。非 Driver 歌词路径暂无可匹配的逐字数据或关闭查找时，逐字进度直接显示为 100%。
+Desktop Lyrics 是 Better Lyrics 的桌面歌词输出组件。可直接启用本模块，自动在 Better Lyrics 的 Display Components 中勾选 Desktop Lyrics 并保留其他组件，也可先从 Better Lyrics 选择该组件；位置、动画、逐字效果、颜色和译文布局始终在本模块调节。Driver (PRO) 与 SMTC 模式会提供历史句和后续句；OCR、Hook Render 与 Driver+ 挂钩回退在取得匹配的逐字歌词后及时补齐后续句，重复歌词按播放位置分别排列。HudEditor 可拖动位置并缩放。
 
 Bili Video Helper 的 Subtitles Display 也可选择 Desktop Lyrics，无需开启 Better Lyrics，视频助手会自动启用本模块，并按视频 SMTC 时间轴显示字幕原文、译文及前后句。提供视频歌词时，可在 Better Lyrics 的 Display Components 中选择 Desktop Lyrics，获得同样的时间轴显示。视频暂停时沿用 Pause Behavior，跳转会直接重建对应句及前后句；字幕空档不残留上一句。仅当前句索引或视频来源变化时触发滚动，刷新进度或译文不会重置动画。退出视频来源后恢复歌曲输出。
 
@@ -59,13 +61,21 @@ Opacity 分组新增 `Give Way to Mouse`，默认开启；`Give Way to Mouse Mod
 - `Line Spacing (0~40)` 表示相邻歌词块之间的空隙。每句会按实际显示的 Above / Below 译文自动扩展占用高度，空隙从译文边缘计算；无译文时恢复普通行距，Override 不额外占行，无需按每句是否有译文手动调节。
 - Blur：Blur Mode (PRO) 为专业版独有，默认 Off；专业版支持 Off、Temp、Stepped 和 Global，免费版仅提供 Off，并在加载配置及绘制时强制关闭，导入专业版配置也不能启用文字模糊。旧 Blur Mode 及更早的 Desktop Lyrics Blur Mode 会自动迁移到新名称，专业版保留原选择，不覆盖已保存的新配置。Blur Intensity (0~1) 控制模糊强度，Blur Enhancement Passes (1~16) 控制模糊叠加强度，两项仅在模糊模式不为 Off 时显示。Temp 只对最下方入场行和最上方出场行按平滑过渡进度模糊，入场同时由透明渐显，出场同时渐隐；Stepped 让当前歌词向两侧逐级增强模糊；Global 以相同强度模糊全部歌词及译文。模糊开启时，当前句的 Tint/Fade 逐字效果仍然生效。本次版本限制仅针对歌词文字模糊，不影响 Background 分组的 HUD Blur 背景接入。
 - Animation：Garble Slide、Garble Dissolved、Unfold、Slide In (PRO) 入场效果及时长；Position Easing 控制歌词行纵向过渡。专业版新增默认开启的 `Future Scroll Lag (PRO)`，只让 Future 歌词在向上滚动时逐行滞后，当前句和历史句不等待。`Future Scroll Delay (ms) (PRO)` 默认 80，范围 0～500 毫秒，表示每行递增延迟：下方第一行等待 80 毫秒、第二行等待 160 毫秒，以此类推；译文跟随所属行。两项位于 Animation 分组，Position Easing 为 Off 时隐藏并停用，关闭滞后时隐藏延迟设置；免费版即使导入专业版配置也不会启用滞后。延迟不改变时间轴、逐字进度，倒退跳转和切换来源不会沿用上次的等待。
-- Per-Character：Animation、Tint、Fade 和 Karaoke (PRO) 统一优先跟随 Driver、SMTC 或视频歌词/字幕的句内进度；没有时间轴时，按 `Per-Char Update Interval (ms)` 乘以原始整句字符数推算，不依赖入场动画是否开启。Animation 模式使用逐字进度控制所选入场效果，需将 Animation 设为非 Off；此时动画时长设置隐藏。Tint 不再提前整句染色，Fade 的未读字符透明度默认为 0.5，正在读取的字符渐显；Karaoke 保留连续扫色。逐字绘制统一补齐字距并保留浮点字宽，避免正文与译文的对齐偏差；入场变换按完整文本宽度定位，避免未展开或乱码文本改变对齐基准。
-- Opacity：统一、阶梯或当前/其他歌词透明度，以及暂停时的显示行为和鼠标避让设置。
+- Per-Character：Animation、Tint、Fade 和 Karaoke (PRO) 优先跟随真实逐字时序，其次使用 Driver、SMTC 或视频歌词/字幕的句内进度。非 Driver 歌词暂无匹配逐字数据时直接完整显示；其他缺少时间轴的路径按 `Per-Char Update Interval (ms)` 乘以原始整句字符数推算。Animation 使用逐字进度控制所选入场效果，需将 Animation 设为非 Off，此时动画时长设置隐藏。Tint 按进度染色，Fade 的未读字符透明度默认为 0.5，Karaoke 保留连续扫色，标点随扫色边界切换，任意时刻最多一个字符处于部分扫色状态。默认开启的 `Per-Char Reset Transition` 在切句后让新句从 100% 反向回落并衔接实时进度；复位与歌词滚动共用时长和 InOutSine 曲线，随 Position Easing 的平滑设置调整，Off 时即时完成。滚动结束时直接跟随此刻的逐字位置，长滚动时可保留已唱部分。此设置用于 Tint、Fade 和专业版 Karaoke。行字号随滚动以 S 型曲线细腻渐变，文字、译文和对齐位置同步缩放；真实逐字时序中的新句尚未开唱时保留该行此前的字号，首字开始后再平滑变为当前句字号。后续句仍按播放时间切换，旧句使用普通历史行样式。未来句按当前播放段落排列，短暂缺少播放采样时仍保留已确认的后续歌词，重复刷新同一句只更新显示。逐字绘制补齐字距并保留浮点字宽，入场变换按完整文本宽度定位。
+- Opacity：统一、阶梯或当前/其他歌词透明度，以及暂停时的显示行为和鼠标避让设置。桌面歌词切句时，透明度随滚动以 S 型曲线渐变；新到达的当前句从透明淡入，已显示的未来句从原透明度平滑过渡，即使 Animation 为 Off 也生效。Position Easing 为 Off 时，淡入和透明度过渡使用 Animation Duration。
 - Lyrics Colors：当前、历史和未来歌词分别设置颜色。
 - Translation：Override、Above、Below 布局；可选显示其他行译文，并分别设置当前、历史和未来译文颜色。新到达的译文会淡入。
 - SMTC：Desktop Lyrics SMTC Progress Rate (0~2) 用于校准 SMTC 每句歌词的进度，默认 1.0。
 
 SMTC 倍率大于 1.0 会让逐句进度更快，小于 1.0 会让进度更慢；它只影响 SMTC，不改变按动画时长运行的入场动画。
+
+播放器歌词与逐字来源重复通知同一句或分行变化时，保留已有歌词行；实际再次唱到相同歌词时按不同播放位置分行。
+
+## 游戏内显示
+
+- InGame Renderer 的 DesktopLyrics 同步真实逐字进度、逐字补偿、切句复位和上一句补完效果；缺少未来歌词时，新句也会从下方滚入。
+- 歌词滚动时字号连续渐变；真实逐字数据表明新句尚未开唱时，保留该行原字号，首字开唱后再放大。译文随所属行缩放，Above / Below 自动留出空间，新译文淡入。
+- 未来歌词补齐不依赖桌面歌词是否正在绘制；重复句按播放位置分行。暂停淡出、未来行滞后及背景显示使用对应设置。
 
 ## 全屏窗口隐藏
 

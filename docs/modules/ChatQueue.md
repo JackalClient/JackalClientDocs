@@ -17,6 +17,10 @@ ChatQueue（聊天队列）用于管理MC或直播间弹幕的聊天发送任务
 初次使用可优先调整：Hide HUD When Menu On、Chat Send Cooldown (s)、Target Unique Message。
 
 ## 配置项
+- HUD Progress Bar Style（HUD 进度条样式）
+ 类型：枚举；默认：免费版 Classic，专业版 M3 Wavy (PRO)
+ 说明：同时控制 Minecraft 与 B 站队列的进度线。M3 Wavy 带柔和发光，保留暂停、封禁状态着色及冷却覆盖的分段颜色，进度线和轨道随队列条目一起淡出。
+ 可选：Classic（经典）；M3 Wavy (PRO)（M3 波浪，专业版）
 - Hide HUD When Menu On（打开菜单时隐藏HUD）
  类型：布尔；默认：false
  说明：这是行为开关项。建议先按默认值使用，确认行为符合预期后再逐项启停，避免多个开关同时改动造成排查困难。

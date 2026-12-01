@@ -85,12 +85,18 @@ AutoL（自动嘲讽）用于敌人死亡时自动发送嘲讽信息。
 - Kill By Me Affix Minimum（被我击杀计数最低次数）
  类型：整数；默认：10；仅在 Killed by me + Kill By Me 时显示。
  说明：当前目标累计被本人击杀达到该值时才添加计数文字。
+- Total Kills Affix Mode（总击杀计数文案模式）
+ 类型：枚举；默认：English；可选：Chinese、English、Custom；仅在 Killed by me + Total Kills 时显示。
+ 说明：Chinese 使用“我的 {cnnth} 杀！”，English 使用“my {nth} kill!”；选择 Custom 后可编辑 Total Kills Affix Format。
 - Total Kills Affix Format（总击杀计数格式）
- 类型：文本；默认：`{count}th kill!`；仅在 Killed by me + Total Kills 时显示。
- 说明：`{count}` 替换为所选范围的纯数字；`{nth}` 替换为完整英文序数，例如 1st、2nd、3rd、11th、12th、13th、21st。可改为 `{nth} kill!`，不要再给 `{nth}` 手动添加 th；原默认模板保持兼容。
+ 类型：文本；默认：`{count}th kill!`；仅在 Killed by me + Total Kills + Custom 时显示。
+ 说明：`{count}` 替换为所选范围的纯数字；`{nth}` 替换为完整英文序数，例如 1st、2nd、3rd、11th、12th、13th、21st；`{cnnth}` 替换为中文序数，例如 第一、第二。
+- Kill By Me Affix Mode（被我击杀计数文案模式）
+ 类型：枚举；默认：English；可选：Chinese、English、Custom；仅在 Killed by me + Kill By Me 时显示。
+ 说明：Chinese 使用“被我击杀{cnnth}次”，English 使用“killed by me for {nth} time”；选择 Custom 后可编辑 Kill By Me Affix Format。
 - Kill By Me Affix Format（被我击杀计数格式）
- 类型：文本；默认：`killed by me for {count}th time!`；仅在 Killed by me + Kill By Me 时显示。
- 说明：`{count}` 替换为当前目标被本人击杀次数；同样支持完整序数占位符 `{nth}`，例如 `killed by me for {nth} time!`。
+ 类型：文本；默认：`killed by me for {count}th time!`；仅在 Killed by me + Kill By Me + Custom 时显示。
+ 说明：`{count}` 替换为当前目标被本人击杀次数；`{nth}` 和 `{cnnth}` 分别替换为英文和中文序数。
 - Kill Count Affix Position（击杀计数前后缀位置）
  类型：枚举；默认：Suffix；可选：Suffix、Prefix；仅在 Killed by me 且计数模式不为 Off 时显示。
  说明：计数与正文以一个空格分隔，优先级低于普通前后缀、格式前缀及反刷屏后缀，排列为“格式前缀 + 普通前缀 + 计数前缀 + 正文 + 计数后缀 + 普通后缀 + 反刷屏后缀”。仍遵循最终消息长度限制。

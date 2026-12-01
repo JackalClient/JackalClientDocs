@@ -4,6 +4,21 @@ outline: [2, 4]
 
 # 扩展与 SDK
 
+## 音视频工具
+
+在扩展页安装并启用下列扩展，即可使用对应命令；带空格的路径请用双引号包围。仅转换你有权使用的文件。
+
+| 扩展 | 上游作者与仓库 | 命令与示例 |
+| --- | --- | --- |
+| ncmdump | taurusxin，`taurusxin/ncmdump` | `/ncmdump "D:\Music\song.ncm"`，`/ncmdump -d "D:\Music" -r` |
+| qmcdump | MegrezZhu，`MegrezZhu/qmcdump` | `/qmcdump "D:\Music\song.qmcflac"`，可追加输出文件或目录 |
+| kgm-decoder | ghtz08，`ghtz08/kugou-kgm-decoder` | `/kgm-decoder -k "D:\Music\song.kgm"`，别名 `/kgmdecoder` |
+| ffmpeg | FFmpeg，`FFmpeg/FFmpeg` | 在 [FFmpeg 模块](./modules/FFmpeg.md)配置三个工具，再运行 `/ffmpeg`、`/ffprobe`、`/ffplay` |
+
+qmcdump 支持旧版 qmcflac、qmc0、qmc3，目录模式处理当前目录中的文件，保留源文件与已有输出文件。kgm-decoder 使用 `-k` 保留源文件、`-r` 递归目录，运行前请先备份。ncmdump 与 kgm-decoder 的运行程序适用于 64 位 Windows。
+
+FFmpeg 扩展安装后自动填充尚未设置的工具路径，已安装旧版扩展时点击模块中的 `Fill Pathes Now`。两个 Add 开关即时更改 PATH，系统 PATH 按需单独申请管理员授权，取消或失败后关闭对应开关。`Sync Now` 刷新路径和开关，`Search With Everything` 显示三个工具的搜索结果。
+
 扩展，自版本 `v1.2.2` 引入，可以为 JackalClient 添加模块、配置项和翻译词条。你可以选择 Lua、Jackal 批处理或 C++，对接客户端提供的接口，完成一些额外的操作。
 
 如果需要公开你自己编辑的扩展，可以考虑开源并投稿给作者 `wormwake@qq.com`，邮件中说明开源地址、你希望展现的作者名称、是否允许展示你的 `Github`，其他信息作者将会参考扩展中的 `extension.json`。作者在批准后，将会发布到市场，供所有用户使用，并及时向你回复。
@@ -13,6 +28,8 @@ outline: [2, 4]
 [[toc]]
 
 ## 1. 安装和管理扩展
+
+`in-game-renderer` 组件 1.0.27 提供 OpenGL 与 D3D11 游戏内菜单和 HUD，包含 x86/x64 两种架构，专业版支持 HUD Blur 和 Liquid Glass。升级组件后，卸载并重新注入游戏以使用新版；选择其他游戏时，关闭 InGame Renderer 的 `Only Inject Minecraft`。开启 `Prefer In-Game Overlay` 可自动切换桌面 HUD；`Jackal HUD` 支持 Volume、Opacity Changer 和 IP Tracker（PRO），菜单支持 `Ctrl+Home` 居中。详细设置见 [InGame Renderer](modules/InGameRenderer.md)。
 
 打开 ClickGUI 的 **「扩展 (Extensions) 」** 页面，浏览和下载需要的扩展。如需安装本地扩展，请点击右上角 **「导入本地 (Import local...)」**，选择 ZIP 压缩包或包含 `extension.json` 的扩展文件夹。
 

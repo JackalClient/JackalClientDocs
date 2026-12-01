@@ -2,7 +2,17 @@
 
 > 本页由 `test/COMMANDS.txt` 自动拆分生成。
 
-共 70 组命令。
+共 71 组命令。
+
+## 自定义 GALOptions 弹窗（`/galoptions custom <data_json>`）
+
+```text
+/galoptions custom {"user":"用户名", "comment":"评论内容", "source":"来源", "replies":["第一条回复", "第二条", "第三条"], "like":true, "delete":true}
+```
+
+`data_json` 为 JSON 对象：`user`、`comment`、`source` 为字符串，`replies` 为非空字符串组成的数组；`like`、`delete` 为可选布尔值，默认 `false`，控制点赞、删除项的显示。至少提供一个回复或操作项。
+
+所有选项仅用于展示选择。弹窗使用普通背景并保留倒计时，时长沿用 `GALOptions` 的 `Bili Reply Time (s)`；若倒计时样式为 `Off`，自定义弹窗显示圆形倒计时。多个弹窗遵循 `Multi Dialog Policy`：`Queue` 排队，`Together` 同时显示，`Available` 仅在空闲时接受。可使用原有选择、确认与取消快捷键，模块关闭或 `Dialog Enabled` 关闭时也可展示，HUD 总开关仍需开启。
 
 ## 视频助手倍速（`/bvh setrate [value=1.0] [mode=set]`）
 

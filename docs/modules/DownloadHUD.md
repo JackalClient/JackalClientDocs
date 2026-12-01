@@ -17,6 +17,10 @@ DownloadHUD（下载显示）用于显示客户端文件下载进度。
 初次使用可优先调整：Hide When Menu On、X Rate、Y Rate。
 
 ## 配置项
+- Progress Bar Style（进度条风格）
+ 类型：枚举；默认：免费版 Classic，专业版 M3 Wavy (PRO)
+ 说明：M3 Wavy 使用带柔和发光的圆头波浪线，保留下载状态颜色与进度缓动区间的浅色分段。
+ 可选：Classic（经典）；M3 Wavy (PRO)（M3 波浪，专业版）
 - Hide When Menu On（菜单打开时不显示）
  类型：布尔；默认：false
  说明：这是行为开关项。建议先按默认值使用，确认行为符合预期后再逐项启停，避免多个开关同时改动造成排查困难。

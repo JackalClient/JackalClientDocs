@@ -75,6 +75,30 @@ Launcher.exe [--launcher-help] [--apply-package <zip_or_tgz_path>] [--target-dir
 
 命令：
 
+/ffmpeg [arguments...]
+/ffprobe [arguments...]
+/ffplay [arguments...]
+使用 FFmpeg 模块中对应路径的程序，参数原样传递，包含空格的路径请加双引号。无需开启模块。
+在 FFmpeg 模块中填写程序完整路径，或安装 ffmpeg 扩展后点击 Fill Pathes Now 自动填充。
+示例：/ffmpeg -i "D:\Music\input.wav" "D:\Music\output.mp3"
+示例：/ffprobe -show_format -show_streams "D:\Music\input.mp3"
+
+扩展命令：ncmdump [arguments...]
+安装并启用 ncmdump 扩展后可用，将参数传给 ncmdump.exe。
+示例：/ncmdump "D:\Music\song.ncm"
+示例：/ncmdump -d "D:\Music" -r
+更多选项：/ncmdump --help
+
+扩展命令：qmcdump <input_file_or_directory> [output_file_or_directory]
+安装并启用 qmcdump 扩展后可用，转换 qmcflac、qmc0、qmc3 文件。省略输出路径时写入输入所在目录。
+目录模式处理当前目录中的文件；已有目标文件会保留。仅支持上游项目的旧版 QMC 格式。
+示例：/qmcdump "D:\Music\song.qmcflac" "D:\Music\song.flac"
+
+扩展命令：kgm-decoder [arguments...]（别名 kgmdecoder）
+安装并启用 kgm-decoder 扩展后可用。-r 递归处理目录，-k 保留源文件；请先备份源文件。
+示例：/kgmdecoder -k "D:\Music\song.kgm"
+更多选项：/kgm-decoder --help
+
 /help [command...]
 /helpraw [command...]
 显示命令的帮助信息。如果不填参数则会输出命令行参数并打开本文件 COMMANDS.TXT。
