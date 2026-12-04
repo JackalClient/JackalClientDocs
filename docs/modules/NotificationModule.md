@@ -48,10 +48,10 @@ Notification（通知）用于控制客户端的通知。
 - Notify MessageBox Duration Coefficient（通知对话框时长系数）
  类型：数值；默认：0.2f
  说明：用于控制检测/刷新/动画节奏。默认值 0.2f 以稳定为主；值越大，显示的时长越长。
-- Notify Style（通知风格）
+- Style（通知风格）
  类型：枚举；默认："Metro"
- 说明：决定通知以什么方式呈现，默认为`Metro`，即从角落弹出的消息。如果想调节样式，可以找到`Notify Metro Style`进行调节。
- 可选：WinToast（系统通知）；Metro（地铁）；Chatter（弹幕）；Fancy（优美）；MessageBox（消息框）
+ 说明：选择通知的显示方式，默认 Metro。Silent（静默）仅保留通知同步，可搭配 Island 的 Sync Status → Notify，仅在灵动岛显示通知；声音和日志按各自设置生效。所有样式均支持 Island 的 Notify 同步。
+ 可选：WinToast（系统通知）；Metro（地铁）；Chatter（弹幕）；Fancy（优美）；MessageBox（消息框）；Silent（静默）
 
 - Notify Translator（通知翻译器）
  类型：枚举；默认："Off"

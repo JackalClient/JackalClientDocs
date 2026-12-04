@@ -18,6 +18,15 @@ CustomHUD（自定义显示）用于自定义 HUD 元素。
 Image 元素支持 PNG、JPG、BMP、WebP 与 GIF；GIF 图片会在 HUD 中自动循环播放，并可通过 GIF Playback Speed 调整播放速率。Image 支持横向翻转、纵向翻转和旋转，Text 支持旋转。图片路径解析结果会短时缓存，持续渲染时不会逐帧查询磁盘；新落盘资源会在缓存刷新后自动识别。
 CustomHUD 元素在 HudEditor 中支持复制。粘贴副本会创建独立元素，粘贴引用会共享源元素的内容属性但保留独立位置；修改引用的内容会同步修改源元素。
 
+文本与富文本分段支持性能变量：`%cpu%` / `%cpu_client%` 为客户端 CPU，`%cpu_system%` 为系统 CPU；`%gpu%` / `%gpu_client%` 为客户端最忙 GPU 引擎，`%gpu_system%` 为全部显卡中最忙物理引擎的系统占用。占用值保留两位小数，可写为 `GPU: %gpu_client%%`；`%gpu_name%` 为当前桌面显卡名称。`%memory%` 为客户端工作集，系统物理内存使用 `%memory_used%` / `%memory_total%` / `%memory_free%`，系统提交量使用 `%commit_used%` / `%commit_total%`。首次采样或数据不可用时显示 `-`，统计口径与 Performance HUD 一致。
+
+- `%cpu_kernel%`：系统 CPU 内核占用，保留两位小数、不带百分号。
+- `%memory_client%` / `%memory_working_set%`：客户端工作集，与 `%memory%` 相同；`%memory_private%`：客户端私有提交；`%memory_cache%` / `%memory_kernel%`：系统缓存与内核内存。内存值附带大小单位。
+- `%disk_read%` / `%disk_write%`：系统物理磁盘合计读写速率；`%disk_activity%`：物理磁盘平均活动率，两位小数、不带百分号。
+- `%io_read%` / `%io_write%`：客户端 I/O 读写速率，包括文件、管道和设备。
+- `%network_system%`：所选网卡的上下行总速率；`%network_download%` / `%network_upload%`：下载与上传速率；`%network_capacity%`：收发链路容量之和；`%network_client%`：客户端网络值，当前显示未知 `-`。网卡范围沿用 Performance HUD 的 Network Interfaces。
+- 所有速率变量按文件大小单位设置格式化并带 `/s`，独立于 HUD 的 Mbps 显示设置；`%processes%` / `%threads%` 为系统进程与线程数，`%handles_client%` / `%handles_system%` 为客户端与系统句柄数，均为整数。
+
 MSDF 字体的字形生成会校正轮廓填充与插值伪影，改善部分字体在笔画交接处出现异常缺口或额外色块的问题；正常字腔和尖角保持不变，无需新增配置。此修正也适用于使用同一 MSDF 字体引擎的其他界面文字。
 
 Resource Market 新增 PresetHUD 标签页，从 Gitee 的 `presethud/` 目录读取 HUD 预设。所有存在对应 `presethud_thumb_*.png/.jpg` 的预设都会加载预览；仅当服务端明确提供缩略图大小且超过 10 MiB 时跳过，大小未知时仍正常加载。点击项目时才下载同名 JSON 到 `output/Cache/CustomHUDMarket/`。再次点击已下载项目会追加一个 Preset 容器，不会删除已有 HUD。组合内的子元素在 HUDEditor 中视为一个整体，可统一移动、缩放、旋转、调整透明度、复制、删除、设置快捷键、显示条件或鼠标避让；鼠标进入组合范围时所有元素使用相同淡出系数。旋转以组合中心为锚点，子元素相对位置与整体选框保持一致。

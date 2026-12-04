@@ -509,6 +509,23 @@ Neverlose 和 Dropdown Integration 的模块卡片重置按钮只重置对应模
 ::: details 点击查看说明
 显示所有内置变量。如需列举环境变量，请使用 /set 命令。
 
+性能变量可用于命令、CustomHUD 文本或富文本分段，以及 Scoreboard 的变量替换：
+- `%cpu%` / `%cpu_client%`：客户端 CPU 时间占用，按全部逻辑处理器归一化；`%cpu_system%`：系统 CPU 时间占用。
+- `%gpu%` / `%gpu_client%`：客户端最忙 GPU 引擎占用；`%gpu_system%`：全部显卡中最忙物理引擎的系统占用；`%gpu_name%`：当前桌面显卡名称。
+- CPU / GPU 占用保留两位小数，数值本身不带百分号，例如 `GPU: %gpu_client%%`。首次采样或数据不可用时显示 `-`，与 Performance HUD 使用相同统计口径。
+- `%memory%`：客户端工作集；`%memory_used%` / `%memory_total%` / `%memory_free%`：系统已用、总量和可用物理内存；`%commit_used%` / `%commit_total%`：系统提交量和提交上限。内存值按大小单位设置格式化。
+- `%cpu_threads%` 统计全部处理器组中的逻辑线程，`%cpu_cores%` 为物理核心数。
+
+- `%cpu_kernel%`：系统 CPU 内核占用，保留两位小数、不带百分号。
+- `%memory_client%` / `%memory_working_set%`：客户端工作集，与 `%memory%` 相同；`%memory_private%`：客户端私有提交；`%memory_cache%` / `%memory_kernel%`：系统缓存与内核内存。内存值附带大小单位。
+- `%disk_read%` / `%disk_write%`：系统物理磁盘合计读写速率；`%disk_activity%`：物理磁盘平均活动率，两位小数、不带百分号。
+- `%io_read%` / `%io_write%`：客户端 I/O 读写速率，包括文件、管道和设备。
+- `%network_system%`：所选网卡的上下行总速率；`%network_download%` / `%network_upload%`：下载与上传速率；`%network_capacity%`：收发链路容量之和；`%network_client%`：客户端网络值，当前显示未知 `-`。网卡范围沿用 Performance HUD 的 Network Interfaces。
+- 所有速率变量按文件大小单位设置格式化并带 `/s`，独立于 HUD 的 Mbps 显示设置；`%processes%` / `%threads%` 为系统进程与线程数，`%handles_client%` / `%handles_system%` 为客户端与系统句柄数，均为整数。
+- `%charging%` 根据实际充电状态返回 `true` / `false`，接通电源不等于正在充电；状态未知时显示 `-`。
+
+`/client cpu` 和 `/client gpu` 使用相同统计口径，首次分别最多等待约 2 秒和 3 秒；GPU 命令无法获取有效数据时报告不可用。
+
 `%minecraft_scene%` 返回 MinecraftUtils 当前或最近活动实例的场景名称，例如 Skywars。没有实例或场景未知时返回 Unknown，也可用于 CustomHUD 普通文本和富文本分段，例如 `场景：%minecraft_scene%`。场景由 MinecraftUtils 日志解析更新，变量不会自动启用模块。
 :::
 

@@ -14,16 +14,18 @@
 ## 介绍
 专业版 [Mini Map](MiniMap.md) 复用本模块自动定位时的 IP 经纬度查询路径，显示以当前位置为中心的全国云图和雷达图，无需开启本模块。
 
-WeatherHUD 会复用本模块的城市、QWeather ApiKey、ApiHost 和连接超时设置，在 Web 列位于本模块上方。无需启用本模块即可持续更新天气显示；单次 WeatherInfo 查询成功后也会更新对应城市的一小时缓存。详见 [WeatherHUD](WeatherHUD.md)。
+WeatherHUD 会复用本模块的数据源、城市和连接超时设置，选择 QWeather 时还会使用其 ApiKey、ApiHost；在 Web 列位于本模块上方。无需启用本模块即可持续更新天气显示；单次 WeatherInfo 查询成功后也会更新对应城市的一小时缓存。详见 [WeatherHUD](WeatherHUD.md)。
 
-WeatherInfo（天气信息）用于一些天气方面的功能。
-适合联网信息获取、账号联动和在线交互场景。
-初次使用可优先调整：Async、Auto Console、Use Custom QWeather ApiKey。
-使用前请确认网络可用及相关 API/平台账号配置完整。
+WeatherInfo（天气信息）默认使用 Open-Meteo 获取天气，无需填写和风密钥；也可选择 QWeather 使用现有和风天气服务。支持按 IP 自动定位，或填写自定义城市及可选省份。Open-Meteo 的能见度、露点等缺失字段会在 WeatherHUD 中显示为破折号。
+初次使用可优先调整：Data Source、City、Async、Auto Console。选择 QWeather 时可配置自定义 ApiKey 与 ApiHost。
 
 ## 配置项
 
-> 配置界面说明（v1.1.7）：Custom City、QWeather ApiHost 与 ApiKey 输入项只在选择相应自定义模式后显示。
+> Custom City 只在选择自定义城市后显示；和风设置只在 Data Source 选择 QWeather 后显示，其中 ApiHost、ApiKey 输入项还需开启相应自定义开关。
+- Data Source（数据源）
+ 类型：枚举；默认："Open-Meteo"
+ 说明：决定 WeatherInfo 和 WeatherHUD 的天气来源。自动定位使用 IP 位置；自定义城市由所选服务查找，两种来源分别保存一小时天气缓存。
+ 可选：Open-Meteo；QWeather（和风天气）。
 - Async（异步）
  类型：布尔；默认：true
  说明：用于控制是否异步处理。默认值 true 通常能减少主线程卡顿；若你遇到并发相关问题，可回退到更保守设置测试。
@@ -61,7 +63,7 @@ WeatherInfo（天气信息）用于一些天气方面的功能。
 
 WeatherInfo 和 WeatherHUD 共享 `output/Cache/WeatherHUD/AirQuality/all_cities.json`，保存获取时间及各城市的 `Area`、`AQI`、`Quality`、`TimePoint`。一次下载供所有城市共用，缓存从成功获取起有效 30 分钟，重启后仍可复用。查询失败不会覆盖已有缓存，过期数据不再显示；失败后至少间隔 1 分钟重试。空气质量不写入一小时天气缓存，因而不会借用天气缓存延长其有效期。
 
-只在匹配到有效空气质量且开启 Weather Consider AQI 时调整展示天气，不修改原始和风天气缓存。其他天气及未列出的污染等级保留原天气。
+只在匹配到有效空气质量且开启 Weather Consider AQI 时调整展示天气，不修改原始天气缓存。其他天气及未列出的污染等级保留原天气。
 
 ## 历史更新
 - 18. 为 WeatherInfo 添加配置：

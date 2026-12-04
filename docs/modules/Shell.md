@@ -17,7 +17,13 @@ Console 控制台指的是黑窗口，Shell 命令行指的是命令系统，打
 你可以使用Tab补全命令及其一些固定参数。
 退出命令行用break命令。退出客户端用exit命令。
 
+使用 `/variables` 查看内置变量，性能变量可与 CustomHUD、Scoreboard 共用。`%gpu%` / `%gpu_client%` 表示客户端最忙 GPU 引擎占用，`%gpu_system%` 表示全部显卡中最忙物理引擎的系统占用；CPU / GPU 数值保留两位小数，不带百分号，未就绪或不可用时显示 `-`。`/client cpu`、`/client gpu` 分别输出客户端 CPU、GPU 占用，首次最多等待约 2 秒、3 秒后报告结果。
+
 ## 配置项
+- Quick Top Shortcut (PRO)（快速置顶快捷键，专业版）
+ 类型：枚举；默认："Off"
+ 说明：Shell 开启时，在 500 毫秒内连续敲击两次左 Alt 或左 Ctrl，将控制台置顶并获取焦点。开启 GUI 的 Menu Cancel Focus In Minecraft 后，在 Minecraft 中触发时会显示警告，仅将控制台置顶。
+ 可选：Off（关闭）；Double LAlt（双击左 Alt）；Double LCtrl（双击左 Ctrl）。
 - Theme（主题）
  类型：枚举；默认："Jackal Pro"
  说明：这是选项型配置。默认值 Jackal Pro 一般更稳妥；建议按使用场景逐个试用，而不是一次性切换多项。

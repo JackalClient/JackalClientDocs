@@ -1,18 +1,18 @@
 # WeatherHUD
 天气显示
 分类：Web（位于 WeatherInfo 上方）
-描述：在 HUD 中显示和风天气实时观测数据，复用 WeatherInfo 的城市和接口配置。
+描述：在 HUD 中显示当前天气数据，复用 WeatherInfo 的数据源、城市和接口配置。
 
 ## 需求
 - 安全级别：常规模块
 - 权限需求：无
 - 驱动依赖：否
-- 联网需求：是；需要配置可用的 QWeather ApiKey 与 ApiHost
+- 联网需求：是；选择 QWeather 时需要可用的 ApiKey 与 ApiHost
 - 开发状态：稳定/常规
 - 版本属性：普通可用
 
 ## 介绍
-显示和风天气的实时观测数据。复用 WeatherInfo 的城市、自动定位、QWeather ApiKey、ApiHost 和连接超时设置，无需打开 WeatherInfo 模块开关。可运行一次 WeatherInfo 手动更新缓存。
+显示所选数据源的当前天气。复用 WeatherInfo 的 Data Source、城市、自动定位和连接超时设置，默认使用 Open-Meteo；选择 QWeather 时使用其 ApiKey、ApiHost。无需打开 WeatherInfo 模块开关，可运行一次 WeatherInfo 手动更新缓存。Open-Meteo 暂未提供的能见度、露点显示为破折号。
 
 专业版 [Mini Map](MiniMap.md) 位于本模块上方，用于显示全国云图和雷达图。
 
@@ -55,7 +55,7 @@ Weather 背景使用稳定的天气配色：晴天暖色、雨天冷色、阴云
 
 ## 获取与缓存
 
-启用时加载所选城市的缓存并尝试获取新数据，此后按冷却时间刷新。修改 WeatherInfo 城市或接口设置会触发重新获取。缓存位于 `output/Cache/WeatherHUD/city_<省份>_<城市>.json`，文件名中的省市使用 UTF-8 URL 编码。自动定位通过 `auto-last.json` 记住最近城市。
+启用时加载所选城市和数据源的缓存并尝试获取新数据，此后按冷却时间刷新。修改 WeatherInfo 数据源、城市或接口设置会触发重新获取。缓存位于 `output/Cache/WeatherHUD/`，文件名中的省市使用 UTF-8 URL 编码。QWeather 使用 `city_<省份>_<城市>.json`，自动定位通过 `auto-last.json` 记住最近城市；Open-Meteo 分别使用 `open-meteo_city_<省份>_<城市>.json` 和 `open-meteo_auto-last.json`，两种来源独立缓存。
 
 自动定位依赖 IPAddress 的位置来源云控。删除 `output/Cache/ModuleMetadata/IPAddressSources.json` 后，下次正常启动会在应用代理后重新下载；下载或完整校验失败且无旧缓存时，无法取得新位置。遇到 Chain 没有启用来源的提示，应检查 CLIENT.LOG 中的 `[ModuleMetadata]` 记录，修正并发布云控数据后重启。
 
@@ -63,7 +63,7 @@ Weather 背景使用稳定的天气配色：晴天暖色、雨天冷色、阴云
 
 空气质量来源为 `https://api.sismotide.top/get/aqi.php`。接口一次返回城市数组，按 `Area` 精确匹配当前城市（忽略末尾“市”和两侧空白），`AQI` 与 `Quality` 分别对应 AQI 和 Air Quality。两个模块共享 `output/Cache/WeatherHUD/AirQuality/all_cities.json` 的 30 分钟缓存，重启仍可复用；过期或城市不存在时隐藏这两项，保留其他有效天气。失败后至少间隔 1 分钟重试。此缓存独立于一小时天气缓存，更新不受 Update Cooldown 限制。
 
-开启 Weather Consider AQI 时，晴、阴或多云的轻度污染、中度污染、重度污染分别显示为轻度雾霾、中度雾霾、重度雾霾，优先下载 `img/runtime/轻度雾霾.png`、`中度雾霾.png`、`重度雾霾.png`，天气背景使用雾霾配色并沿用 1000 毫秒过渡。AQI 失效、关闭开关或其他污染等级时恢复原始天气与昼夜图标；空气质量变化只影响展示，不修改和风天气缓存。
+开启 Weather Consider AQI 时，晴、阴或多云的轻度污染、中度污染、重度污染分别显示为轻度雾霾、中度雾霾、重度雾霾，优先下载 `img/runtime/轻度雾霾.png`、`中度雾霾.png`、`重度雾霾.png`，天气背景使用雾霾配色并沿用 1000 毫秒过渡。AQI 失效、关闭开关或其他污染等级时恢复原始天气与昼夜图标；空气质量变化只影响展示，不修改原始天气缓存。
 
 ## 天气图标
 

@@ -50,7 +50,7 @@ Click Effects（点击效果）用于在鼠标点击位置绘制动画反馈。
  说明：当前前台窗口进程名命中列表时，不再生成点击特效或播放点击音效。多个进程名使用英文分号分隔。
 - Not When Cursor Hidden（鼠标隐藏时禁用）
  类型：布尔；默认：true
- 说明：鼠标隐藏时不再生成点击特效或播放点击音效。
+ 说明：鼠标隐藏时停止生成点击特效和播放点击音效。启用 Minecraft Utils 后，前台 Minecraft 使用 Window Center 判定且鼠标位于中心判定范围内时，也视为鼠标隐藏；Auto 会自动兼容 1.8.9 等 LWJGL2 版本及 Lunar Client。打开游戏菜单并移开鼠标后可恢复效果，窗口进程黑名单仍独立生效。
 - Phigros Color (PRO)（Phigros 颜色（专业版））
  类型：枚举；默认：专业版 "Buttons"，免费版 "Off"
  说明：Off 时 Phigros 固定为黄色；Buttons 时左键黄色、右键蓝色、其他鼠标键红色，并联动 Auto 音效。

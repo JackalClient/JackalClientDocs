@@ -17,6 +17,7 @@ MusicOverlay（音乐信息）用于显示音乐信息、专辑封面与播放�
 初次使用可优先调整：Detect Mode、Temp HUD Duration (ms)、Progress Bar Update Cooldown (ms)。
 默认 Auto 依次尝试 Hook、网易云播放日志和 Basic；缺少进度或时长时尝试内存适配，可使用预设或自动学习。播放日志支持切歌、播放、暂停和跳转，歌曲信息不足时从本机队列或在线服务补齐。SMTC Policy 仍优先决定媒体来源。
 其他播放器的时间信息独立于 Detect Mode：酷狗优先使用播放器实时进度，依次尝试预设、已有学习结果及自动学习，失败时使用 SMTC；曲长优先使用 SMTC，缺失时从当前歌曲信息补齐。波点、酷我优先使用播放器自身的时间轴，不可用时回退 SMTC；已适配波点 1.1.7 和酷我 9.6，其他版本按可用来源自动回退。QQ 音乐、汽水音乐、Spotify、Apple Music 及浏览器等使用 SMTC 时间轴。波点和酷我的专用时间轴在关闭 SMTC 来源时仍可显示。
+调试日志由 Developer 的 Music Overlay 控制；进度、时长及时间轴来源等日志还需同时开启 Music Overlay Ratio。
 使用 `/musicoverlay status` 查看当前检测方式、时间轴及进度和时长各自来源、样本年龄与回退链路；内存读取区分预设、已有学习结果和现场自动学习，并显示适配进度。网易云 SMTC 来源还可查看网易云检测结果及播放状态；其他播放器显示各自的专用读取与 SMTC 回退状态。开启 Developer 后可查看详细诊断。
 Auto 和 ELOG Parser 支持网易云在后台暂停及恢复播放，按当前播放状态重新选择来源；SMTC Policy 设为 Priority 时仍优先使用可用的 SMTC 来源。
 BetterLyrics 的 Basic Mode 只控制歌词获取方式，MusicOverlay 独立使用自身的 SMTC Policy；SMTC 缺少时间轴且网易云信息可用时回退网易云，保留歌曲进度和时长显示。
@@ -191,7 +192,11 @@ SMTC 媒体来源检测使用同步保护且有容量限制的进程查询缓存
  可选：Flow（流动）；其余颜色见 [NAMED_COLOR_BASE_LIST](./NAMED_COLOR_BASE_LIST.md)
 - Time Info（时间信息）
  类型：布尔；默认：true
- 说明：显示当前播放时间与总时长。未满一小时保持“分:秒”，满一小时后使用“时:分:秒”，例如 59:59、01:00:00、01:01:01；超过一天也按累计小时显示。SMTC 与网易云音乐共用此格式，总时长未知时显示 --:--。较长的总时长文字会按实际宽度保留右侧留白。
+ 说明：左侧显示当前播放时间，右侧内容由 Time Info Right Data 选择。未满一小时使用“分:秒”，满一小时后使用“时:分:秒”，超过一天按累计小时显示。SMTC 与网易云音乐共用此设置，右侧文字按实际宽度保留留白。
+- Time Info Right Data（时间信息右侧内容）
+ 类型：枚举；默认："Total Duration"
+ 说明：仅在 Time Info 开启时显示。Total Duration 显示总时长，如 5:00、1:55:20；Time Left 显示剩余时间，如 -1:35、-1:02:03；两者均省略首段前导零。Percentage 显示三位有效数字的播放百分比并去除末尾小数零，如 1.28%、5.9%、99.2%、100%。总时长未知时显示 --:--，百分比显示 --%。
+ 可选：Total Duration（总时长）；Time Left（剩余时间）；Percentage（百分比）。
 - Time Info Font Size（时间信息字号）
  类型：数值；默认：25
  说明：用于控制文本可读性。默认字号 25 适合多数分辨率；高分屏可适当加大，低分辨率建议减少以免拥挤。
@@ -200,6 +205,7 @@ SMTC 媒体来源检测使用同步保护且有容量限制的进程查询缓存
  说明：用于控制视觉配色。建议先选对比度高的配色保证可读性；若是动态颜色，注意在复杂背景下的辨识度。
  可选：见 [NAMED_COLOR_BASE_LIST](./NAMED_COLOR_BASE_LIST.md)
 ## 历史更新
+- v1.2.3：时间信息右侧支持总时长、剩余时间和播放百分比；修复切换到无别名歌曲后仍显示上一首别名的问题。
 - 63. 当前时间和总时长达到一小时后使用 H:MM:SS 格式显示，小时不补前导零。
 - 70. 把 Music Overlay 歌曲ID和封面获取在 Detect Mode 模式为 Hook 时改为从 NeteaseHookSDK 获取。
 - 71. 为 Music Overlay 进度条添加圆圈。
