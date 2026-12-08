@@ -12,9 +12,7 @@
 - 版本属性：PRO 独有
 
 ## 介绍
-- Reminder（提醒）用于想要关心你的某一个人。
-- 适合在日常管理与自动化场景中按需启用。
-- 初次使用可优先调整：Holiday Greetings、Morning Greetings、Afternoon Greetings。
+- Reminder（提醒）用于在某些场合提醒你。
 - 分时问候、节日祝福、人格修饰与 AI 问候风格支持在线更新；启动时获取最新文案，断网时沿用已缓存内容。首次没有可用文案时，待下次联网启动后使用。
 
 ## 配置项
@@ -72,20 +70,13 @@
 - 28. 【PRO】添加模块：Reminder，会在特定场景下弹出一些通知。
 
 ## 备注
-- 该模块可能受系统版本、权限级别、目标进程状态或安全软件策略影响；若功能未生效，优先检查管理员权限、驱动依赖、联网状态与系统兼容性。
+- 文案获取需要联网。
 
 ## 相关命令
 无
 
 ## 相关模块
-- [Active (活动)](./Active.md)
-- [AutoSpeak (自动讲述)](./AutoSpeak.md)
-- [AntiMicrophone (反麦克风)](./AntiMicrophone.md)
-- [Console (控制台)](./Console.md)
-- [Shell (命令行)](./Shell.md)
-- [QuickCommand (快速命令)](./QuickCommand.md)
-- [ForceTopmost (强制置顶)](./ForceTopmost.md)
-- [MemeTrigger (梗触发)](./MemeTrigger.md)
+无
 
 ## 相关资料
 无

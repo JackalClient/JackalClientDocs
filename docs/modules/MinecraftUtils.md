@@ -19,7 +19,7 @@ MC功能
 - 初次使用可优先调整 Key Input Method、Log Parser Notify 和 Log Parser Update Cooldown (ms)。
 - SessionHUD 按玩家或共享范围累计进服时长、击杀、胜利、失败和连胜。胜利增加连胜，失败重置连胜；战绩自动保存，超过 30 天未登录的玩家记录会清理。
 
-- 支持 <Player> text、Player: text、Player › text 等常见格式，以及带等级的 Akyedgamer <1> › text。
+- 支持 `<Player> text`、`Player: text`、`Player › text` 等常见格式，以及带等级的 `Akyedgamer <1> › text`。
 - 聊天中的等级、频道、头衔和 IRC 昵称后缀会在玩家识别时分离，供发言检测和名称过滤使用。
 
 - 玩家名称过滤用于排除系统提示等误识别项，名称比较忽略英文大小写。
@@ -31,7 +31,7 @@ MC功能
 
 - 自动识别进入世界、离开世界、断线及当前游戏场景。切换世界或断线时清空 PlayerList，并暂停进服计时。
 - PlayerList 默认在 Skywars、LuckyIslands、PillarOfFortune 显示表格，未识别的场景显示 Unknown。可在 PlayerList 调整场景筛选。
-- 可通过 /mclog list 查看当前 Scene，通过 /mclog setname <name> 手动指定最近实例的用户名。
+- 可通过 `/mclog list` 查看当前 Scene，通过 `/mclog setname <name>` 手动指定最近实例的用户名。
 - 断线通知可显示临时或永久封禁原因。检测到封禁后，SessionHUD 可显示红色 BANNED 标记。
 - Clear Username On Ban 默认开启，检测到封禁后清空该实例的玩家名；关闭后保留原名。封禁标记仅记录本次客户端运行中检测到的状态。
 
