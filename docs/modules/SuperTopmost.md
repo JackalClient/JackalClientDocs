@@ -12,22 +12,22 @@
 - 版本属性：PRO 独有
 
 ## 介绍
-SuperTopmost（超级置顶）
-会动态地将客户端窗口设置为`超级置顶`，使其在所有窗口之上显示，不受其他窗口遮挡，包括屏幕键盘、任务管理器等。
+- SuperTopmost（超级置顶）
+- 会动态地将客户端窗口设置为`超级置顶`，使其在所有窗口之上显示，不受其他窗口遮挡，包括屏幕键盘、任务管理器等。
 
 ## 配置项
 - Main Window（主窗口）
- 类型：布尔；默认：true
- 说明：是否设置主窗口的 `Z-Order Band`
+  - 类型：布尔；默认：true
+  - 说明：是否设置主窗口的 `Z-Order Band`
 - Console Window（控制台窗口）
- 类型：布尔；默认：false
- 说明：是否尝试设定控制台窗口的 `Z-Order Band`
+  - 类型：布尔；默认：false
+  - 说明：是否尝试设定控制台窗口的 `Z-Order Band`
 
 ## 历史更新
 - 20. 【PRO】添加模块：SuperTopmost，动态设置客户端窗口为 `UIAccess`
 
 ## 备注
-依赖 `jd-window-topmost` 扩展（包含 `WindowTopMost.dll` 与 `IAMKeyHacker.dll`）。扩展缺失时模块会显示下载按钮，安装并启用后即可使用。
+- 依赖 `jd-window-topmost` 扩展（包含 `WindowTopMost.dll` 与 `IAMKeyHacker.dll`）。扩展缺失时模块会显示下载按钮，安装并启用后即可使用。
 
 ## 相关命令
 - /bands
@@ -42,6 +42,6 @@ SuperTopmost（超级置顶）
 ## 相关模块
 - [BandSetter (Z序段设置)](./BandSetter.md)
 - [UIAccess (界面特权)](./UIAccess.md)
-  
+
 ## 相关资料
 - [揭秘窗口置顶中的『等级制度』！窗口Z序和UIAccess又是什么?](https://www.bilibili.com/video/BV1HCwwegEVp)

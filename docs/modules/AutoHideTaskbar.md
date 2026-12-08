@@ -12,19 +12,26 @@
 - 版本属性：普通可用
 
 ## 介绍
+- 控制 Windows 任务栏自动隐藏，保留任务栏其他状态，并静默同步系统设置。
 
-控制 Windows 任务栏自动隐藏，保留任务栏其他状态，并静默同步系统设置。
+- 在 ClickGUI 的 Window 列中找到 `Auto Hide Taskbar`。模块开关控制 Windows 任务栏自动隐藏，与直接隐藏任务栏的 Hide Taskbar 含义不同。
 
-## 使用方式
-
-在 ClickGUI 的 Window 列中找到 `Auto Hide Taskbar`。模块开关控制 Windows 任务栏自动隐藏，与直接隐藏任务栏的 Hide Taskbar 含义不同。
-
-开启 Config 的 `Check Module Toggle` 后，按其检查间隔静默同步系统状态。打开或关闭 ClickGUI 时也会同步；配置项修改后即时应用对应系统设置。
+- 开启 Config 的 `Check Module Toggle` 后，按其检查间隔静默同步系统状态。打开或关闭 ClickGUI 时也会同步；配置项修改后即时应用对应系统设置。
 
 ## 配置项
+无
 
-无（该模块只有开关，没有独立配置项）。
-
-## 更新记录
-
+## 历史更新
 - v1.2.3：新增 Auto Hide Taskbar，支持系统设置控制与定期静默同步。
+
+## 备注
+无
+
+## 相关命令
+无
+
+## 相关模块
+无
+
+## 相关资料
+无

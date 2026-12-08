@@ -12,19 +12,26 @@
 - 版本属性：普通可用
 
 ## 介绍
+- 按 Ctrl 显示 Windows 鼠标定位圆圈，并静默同步系统开关。
 
-按 Ctrl 显示 Windows 鼠标定位圆圈，并静默同步系统开关。
+- 在 ClickGUI 的 Control 列中找到 `Mouse Sonar`。开启后，按下并释放 Ctrl 查看鼠标位置。
 
-## 使用方式
-
-在 ClickGUI 的 Control 列中找到 `Mouse Sonar`。开启后，按下并释放 Ctrl 查看鼠标位置。
-
-开启 Config 的 `Check Module Toggle` 后，按其检查间隔静默同步系统状态。打开或关闭 ClickGUI 时也会同步；配置项修改后即时应用对应系统设置。
+- 开启 Config 的 `Check Module Toggle` 后，按其检查间隔静默同步系统状态。打开或关闭 ClickGUI 时也会同步；配置项修改后即时应用对应系统设置。
 
 ## 配置项
+无
 
-无（该模块只有开关，没有独立配置项）。
-
-## 更新记录
-
+## 历史更新
 - v1.2.3：新增 Mouse Sonar，支持系统设置控制与定期静默同步。
+
+## 备注
+无
+
+## 相关命令
+无
+
+## 相关模块
+无
+
+## 相关资料
+无

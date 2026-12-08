@@ -478,6 +478,8 @@ go 打开直播间网页。link 仅复制链接。如果 roomId 不填，则取 
 
 `status` 显示当前房间的状态，账号诊断、封禁/权限恢复时间和违规记录仅在本人房间获取并显示。`violation` 只查询本人账号的违规记录。`reception` 查看共享消息接收状态，`reconnect` 手动重连。`switch ... auto` 调整冲突选项并备份，`switch back` 切回本人房间并恢复备份；消息流模式保留礼物检测，关闭自定义礼物触发器和默认命令，旧版轮询仍关闭礼物检测。
 
+BiliVideoHelper Live Sync 开启且正在同步直播间时，手动使用 `switch` 或 `switch back` 需先关闭 Live Sync；命令会按客户端语言提示。
+
 ## 直接查询本人直播间
 
 ```bash

@@ -13,12 +13,15 @@
 - 版本属性：普通可用
 
 ## 介绍
-Kill360（杀数字）会先处理 360 广告进程，再按固定清单或安装目录匹配 360 进程，并通过 KSwordARK 强制结束。驱动会在终止前清除目标的 PP/PPL 保护。
+- Kill360（杀数字）会先处理 360 广告进程，再按固定清单或安装目录匹配 360 进程，并通过 KSwordARK 强制结束。驱动会在终止前清除目标的 PP/PPL 保护。
 
 ## 配置项
 - 360 Process Detection Method（360 进程检测方法）
- 类型：枚举；默认："Directory"
- 可选：Fixed List（固定清单）；Directory（安装目录）
+  - 类型：枚举；默认："Directory"
+  - 可选：Fixed List（固定清单）；Directory（安装目录）
+
+## 历史更新
+无
 
 ## 备注
 - 需要管理员权限和 KSwordARK 驱动。

@@ -13,16 +13,19 @@
 - 版本属性：普通可用
 
 ## 介绍
-AntiProcCreate 通过 KSwordARK 的进程创建回调规则拦截新进程创建。它不再使用旧的全局系统开关，而是按进程名配置：可以只阻止列表中的进程，也可以只允许列表中的进程并拒绝其它创建。关闭模块时会清空本模块下发的回调规则。
+- AntiProcCreate 通过 KSwordARK 的进程创建回调规则拦截新进程创建。它不再使用旧的全局系统开关，而是按进程名配置：可以只阻止列表中的进程，也可以只允许列表中的进程并拒绝其它创建。关闭模块时会清空本模块下发的回调规则。
 
 ## 配置项
 - Mode（模式）
- 类型：枚举；默认："Block Listed"
- 可选：Block Listed（只阻止列表中的进程）；Allow Listed（只允许列表中的进程，拒绝其它创建）
+  - 类型：枚举；默认："Block Listed"
+  - 可选：Block Listed（只阻止列表中的进程）；Allow Listed（只允许列表中的进程，拒绝其它创建）
 
 - Process Names（进程名）
- 类型：StringList；默认：[]
- 说明：填写进程映像名，例如 `notepad.exe`。不支持路径和通配符。Block Listed 模式下命中即拒绝；Allow Listed 模式下列表为空会导致所有新进程被拒绝，请先填写放行列表。
+  - 类型：StringList；默认：[]
+  - 说明：填写进程映像名，例如 `notepad.exe`。不支持路径和通配符。Block Listed 模式下命中即拒绝；Allow Listed 模式下列表为空会导致所有新进程被拒绝，请先填写放行列表。
+
+## 历史更新
+无
 
 ## 备注
 - 需要管理员权限和 KSwordARK 驱动。

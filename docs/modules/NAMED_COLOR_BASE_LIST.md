@@ -10,9 +10,11 @@ NAMED_COLOR_BASE_LIST
 无
 
 ## 备注
-为了避免在每个模块文档重复展开，本列表单独维护。
+- 颜色配置项早在几个月前就得到了升级，你可以选择 Preset, RGBA, Sin, Flow 四种模式。
 
 ## 可选项
+
+- `Preset` 预设包括：
 
 - Black（黑色）
 - Gray（灰色）
@@ -33,12 +35,12 @@ NAMED_COLOR_BASE_LIST
 - Aqua-Blue（浅蓝-蓝组合）
 - Aqua-Pink（淡蓝-浅粉组合）
 - Green-Red（红-绿组合）
-- Astrolfo（未收录）
-- Colorful（缤纷）：对于每一种元素，都映射一种不同的颜色。
+- Astrolfo（粉-白-蓝）
+- Colorful（缤纷）：对于每一种元素，都映射一种不同的颜色。具体实现以模块代码为准。
 - Rainbow（彩虹色）
+- Transparent（透明）
 
-有些模块会提供 `Flow`，这是一种基于`着色器`的流动颜色，非常华丽。你可以在 [Shader](/modules/Shaders) 模块中找到相关配置项。
-有些模块会提供 `Transparent`，意思是透明。
+- 对于 `Flow`，这是一种基于`着色器`的流动颜色，你可以在 [Shader](/modules/Shaders) 模块中找到相关配置项。
 
 ## 相关资料
 无

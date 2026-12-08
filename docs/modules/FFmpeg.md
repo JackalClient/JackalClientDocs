@@ -12,9 +12,9 @@ FFmpeg
 - 版本属性：普通可用
 
 ## 介绍
-该模块用于设定三个音视频工具的路径。填写程序完整路径，或安装 ffmpeg 扩展后点击 Fill Pathes Now。命令可直接使用，模块开关仅用于显示启用状态。
+- 该模块用于设定三个音视频工具的路径。填写程序完整路径，或安装 ffmpeg 扩展后点击 Fill Pathes Now。命令可直接使用，模块开关仅用于显示启用状态。
 
-两个 Add 开关在更改后立即把程序所在目录加入或移出对应 PATH；开启时修改路径或自动填充，也会应用新路径。需要管理员权限时，系统会为独立命令提示符申请授权；取消或失败后对应开关关闭。关闭开关会移除对应工具目录，请确认该目录是否还供其他工具使用。
+- 两个 Add 开关在更改后立即把程序所在目录加入或移出对应 PATH；开启时修改路径或自动填充，也会应用新路径。需要管理员权限时，系统会为独立命令提示符申请授权；取消或失败后对应开关关闭。关闭开关会移除对应工具目录，请确认该目录是否还供其他工具使用。
 
 ## 配置项
 - FFmpeg Path（FFmpeg 路径）：文本，默认空，填写 ffmpeg.exe 完整路径。
@@ -32,14 +32,14 @@ FFmpeg
 - v1.2.3：新增 FFmpeg 设定模块、三个工具命令及 PATH 管理。
 
 ## 备注
-安装扩展需要网络；搜索本机程序需要 Everything 可正常开启。有效自定义路径优先保留，使用 Fill Pathes Now 可改用扩展附带的工具。定期同步受全局 Check Module Toggle 设置控制。
+- 安装扩展需要网络；搜索本机程序需要 Everything 可正常开启。有效自定义路径优先保留，使用 Fill Pathes Now 可改用扩展附带的工具。定期同步受全局 Check Module Toggle 设置控制。
 
 ## 相关命令
 - `/ffmpeg [arguments...]`
 - `/ffprobe [arguments...]`
 - `/ffplay [arguments...]`
 
-例如：`/ffmpeg -i "D:\Music\input.wav" "D:\Music\output.mp3"`。
+- 例如：`/ffmpeg -i "D:\Music\input.wav" "D:\Music\output.mp3"`。
 
 ## 相关模块
 - [Everything](./Everything.md)

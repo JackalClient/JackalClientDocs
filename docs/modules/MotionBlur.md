@@ -8,13 +8,12 @@
 - 权限需求：无
 - 驱动依赖：否
 - 联网需求：否
-- 开发状态：稳定/常规
+- 开发状态：不是很推荐
 - 版本属性：普通可用
 
 ## 介绍
 MotionBlur（动态模糊）用于在屏幕上应用动态模糊。
-适合在日常管理与自动化场景中按需启用。
-初次使用可优先调整：Apply Model、Update Cooldown。
+有些计算机可能不支持，请务必给退出绑一个按键或者打开任务栏的结束任务选项再启用模块。
 
 ## 配置项
 - Apply Area（应用区域）
@@ -79,20 +78,13 @@ MotionBlur（动态模糊）用于在屏幕上应用动态模糊。
 - 11. 添加 MotionBlur 模块，通过叠加截图帧模拟动态模糊。当然，目前还是重影的效果，不是真正的动态模糊。当你打开 Screen 模式时，将会消耗大量CPU，请注意。
 
 ## 备注
-该模块可能受系统版本、权限级别、目标进程状态或安全软件策略影响；若功能未生效，优先检查管理员权限、驱动依赖、联网状态与系统兼容性。
+- 效果可能不是很好。
 
 ## 相关命令
 无
 
 ## 相关模块
-- [Arraylist (模块列表)](./Arraylist.md)
 - [Ambience (环境气氛)](./Ambience.md)
-- [AutoDanmaku (自动弹幕)](./AutoDanmaku.md)
-- [AutoTitle (自动标题)](./AutoTitle.md)
-- [AutoTotem (自动图腾)](./AutoTotem.md)
-- [AudioVisualizer (音频可视化)](./AudioVisualizer.md)
-- [LyricsPhysics (物理歌词)](./LyricsPhysics.md)
-- [BetterLyrics (更好的歌词)](./BetterLyrics.md)
 
 ## 相关资料
-[在 2k25 自制脱离游戏的屏幕实时动态模糊？](https://www.bilibili.com/video/BV1nFyyBTE5D)
+- [在 2k25 自制脱离游戏的屏幕实时动态模糊？](https://www.bilibili.com/video/BV1nFyyBTE5D)
