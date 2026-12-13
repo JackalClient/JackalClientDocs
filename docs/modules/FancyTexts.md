@@ -41,7 +41,7 @@
   - 说明：控制 Sonnet 排布中文字元素之间的平均留白，调小更紧凑，调大更疏朗；词级分词时调整词块间距。Camera Movement 关闭时同样生效，新生成的文字使用当前值。整体排布会自动适配窗口，实际像素间距随缩放变化。
 - Dedicated Font（独立字体）
   - 类型：布尔；默认：true
-  - 说明：为 FancyText 使用按语言配置的独立字体；Custom 与 Fume 的 MSDF 与常规字体绘制均遵循对应的 Dedicated Font Path。关闭后使用全局字体；常规高分辨率图集也作为 MSDF 字形暂不可用时的后备。
+  - 说明：为 FancyText 使用按语言配置的独立字体；Custom 与 Fume 的 MSDF 与常规字体绘制均遵循对应语言的 Dedicated Font Mode、Dedicated Select Font 与 Dedicated Custom Font。关闭后使用全局字体；常规高分辨率图集也作为 MSDF 字形暂不可用时的后备。
 - Dedicated Font Import Size（独立字体导入大小）
   - 类型：数值；默认：128
   - 说明：控制 FancyText 专用字体图集的导入尺寸。调大可减少大字号文字的模糊，但会增加该专用图集的显存占用。
@@ -54,19 +54,43 @@
 - Japanese Song Detection（日语歌曲判定）
   - 类型：布尔；默认：true
   - 说明：开启后，整首歌的假名占比大于 30% 时视为日语歌；单句假名占比大于 50% 时也视为日语歌词。日语歌或日语歌词中的汉字优先使用日文字体。歌曲判定只用于歌词自动生成的 FancyText，手动触发的文字始终按自身内容判定。
-- Dedicated Font Path (Default)（独立字体路径（默认））
-  - 类型：文本；默认："GoogleSans.ttf"
-  - 说明：无法明确判断语言时使用的 FancyText 专用字体。只写文件名时先从 assets 目录查找，再从 `C:\Windows\Fonts` 查找；包含 `/` 或 `\` 时按填写的绝对或相对路径查找。
-- Dedicated Font Path (Chinese)（独立字体路径（中文））
-  - 类型：文本；默认："GoogleSans.ttf"
-  - 说明：明显中文歌词使用的 FancyText 专用字体。路径规则同 Dedicated Font Path (Default)。
-- Dedicated Font Path (English)（独立字体路径（英文））
-  - 类型：文本；默认："GoogleSans.ttf"
-  - 说明：明显英文歌词使用的 FancyText 专用字体。路径规则同 Dedicated Font Path (Default)。
-- Dedicated Font Path (Japanese)（独立字体路径（日文））
-  - 类型：文本；默认："GoogleSans.ttf"
-  - 说明：明显日文歌词使用的 FancyText 专用字体。ORBIT 布局只会用于 CJK 字符占比大于 90% 且至少包含一个平假名或片假名的日文文本。
-
+- Dedicated Font Mode (Default)（默认独立字体模式）
+  - 类型：枚举；默认：Client；开启 Dedicated Font 后显示。
+  - 说明：Client 使用客户端主字体文件并保留独立字符池；Select 从字体名称列表选择；Custom 使用自定义路径。
+- Dedicated Select Font (Default)（默认独立字体选择）
+  - 类型：枚举；默认：Google Sans；仅在对应语言的 Select 模式下显示。
+  - 说明：名称来自字体文件内部信息；本地 assets 与资源市场已下载字体在前，系统字体在后，同名时优先本地。初始化时读取一次，之后使用 `/font updatelist` 手动更新。
+- Dedicated Custom Font (Default)（默认独立字体自定义路径）
+  - 类型：文本；默认：空字符串；仅在对应语言的 Custom 模式下显示。
+  - 说明：填写字体文件路径，也可通过文件选择器指定；留空或文件不存在时使用客户端主字体。
+- Dedicated Font Mode (Chinese)（中文独立字体模式）
+  - 类型：枚举；默认：Client；开启 Dedicated Font 后显示。
+  - 说明：Client 使用客户端主字体文件并保留独立字符池；Select 从字体名称列表选择；Custom 使用自定义路径。
+- Dedicated Select Font (Chinese)（中文独立字体选择）
+  - 类型：枚举；默认：Google Sans；仅在对应语言的 Select 模式下显示。
+  - 说明：名称来自字体文件内部信息；本地 assets 与资源市场已下载字体在前，系统字体在后，同名时优先本地。初始化时读取一次，之后使用 `/font updatelist` 手动更新。
+- Dedicated Custom Font (Chinese)（中文独立字体自定义路径）
+  - 类型：文本；默认：空字符串；仅在对应语言的 Custom 模式下显示。
+  - 说明：填写字体文件路径，也可通过文件选择器指定；留空或文件不存在时使用客户端主字体。
+- Dedicated Font Mode (English)（英文独立字体模式）
+  - 类型：枚举；默认：Client；开启 Dedicated Font 后显示。
+  - 说明：Client 使用客户端主字体文件并保留独立字符池；Select 从字体名称列表选择；Custom 使用自定义路径。
+- Dedicated Select Font (English)（英文独立字体选择）
+  - 类型：枚举；默认：Google Sans；仅在对应语言的 Select 模式下显示。
+  - 说明：名称来自字体文件内部信息；本地 assets 与资源市场已下载字体在前，系统字体在后，同名时优先本地。初始化时读取一次，之后使用 `/font updatelist` 手动更新。
+- Dedicated Custom Font (English)（英文独立字体自定义路径）
+  - 类型：文本；默认：空字符串；仅在对应语言的 Custom 模式下显示。
+  - 说明：填写字体文件路径，也可通过文件选择器指定；留空或文件不存在时使用客户端主字体。
+- Dedicated Font Mode (Japanese)（日文独立字体模式）
+  - 类型：枚举；默认：Client；开启 Dedicated Font 后显示。
+  - 说明：Client 使用客户端主字体文件并保留独立字符池；Select 从字体名称列表选择；Custom 使用自定义路径。
+- Dedicated Select Font (Japanese)（日文独立字体选择）
+  - 类型：枚举；默认：Google Sans；仅在对应语言的 Select 模式下显示。
+  - 说明：名称来自字体文件内部信息；本地 assets 与资源市场已下载字体在前，系统字体在后，同名时优先本地。初始化时读取一次，之后使用 `/font updatelist` 手动更新。
+- Dedicated Custom Font (Japanese)（日文独立字体自定义路径）
+  - 类型：文本；默认：空字符串；仅在对应语言的 Custom 模式下显示。
+  - 说明：填写字体文件路径，也可通过文件选择器指定；留空或文件不存在时使用客户端主字体。
+- 旧 Dedicated Font Path 配置自动迁移到对应语言的 Custom 模式，保留原字体；无法明确判断语言时使用 Default 槽。系统字体集合使用文件中与当前渲染器一致的首个字体。
 - 手动触发的 FancyText 按自身动画时长显示。
 
 - FancyText 还会随机使用短句收拢/展开、左对齐镜像竖排运镜，以及逐字不同速度的横向字符雨入场与下坠退场效果。
@@ -219,6 +243,7 @@
 - `Fume Outro Fade` 从最后一句歌词结束开始，按播放器的歌曲总时长持续淡出至歌曲结束；未获取有效总时长时不提前淡出。Camera Shake 在尾奏期间仍然生效，但仅在 Camera Rotation 开启时改变旋转角。混合语言和标点字符会在实际绘制字体中预加载。
 
 ## 历史更新
+- 修复 Select 模式的字体下拉列表只显示原有字体、执行 `/font updatelist` 后仍未更新的问题；可用 `/font parse <path...>` 查看字体内部名称及详细信息。
 - v1.2.3：Sonnet 改为主字占区、辅字绕排的随机海报构图，支持自动断行、平均字符间距、镜头缩放与缓动；各单元独立播放叠影与对称收拢入场，新增默认 0.5 的效果概率，移除 BetterLyrics 的 Remove Letters 配置，修复英文句首符号前移及日英混排缺字，改善可见文字字体覆盖异常；Custom 与 Fume 的 MSDF 遵循按语言配置的独立字体，关闭独立字体时使用全局字体，改善放大清晰度；字形就绪后平滑恢复 MSDF，修复部分歌词整句模糊；Sonnet 新增默认开启的转场模糊；Fog 根据字号远近影响文字，Parallax Intensity 产生近大远小的位移；短时长相邻歌词延续镜头衔接；Fume 新增无逐字歌词的 Skip、Full、Linear、Sine 策略，默认正弦缓动推进。
 - v1.2.0：增加并默认使用 Jieba 本地分词，与文本注入器共用词典和模型。
 - v1.1.6：独立字体默认最大码点数调整为 400，降低大字号字体图集因字符过多而显示异常的风险；BiliVideoHelper 字幕使用 Fancy 时，视频暂停或结束后文字与背景会正常淡出。

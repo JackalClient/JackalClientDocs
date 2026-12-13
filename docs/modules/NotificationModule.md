@@ -50,7 +50,7 @@
   - 说明：用于控制检测/刷新/动画节奏。默认值 0.2f 以稳定为主；值越大，显示的时长越长。
 - Style（通知风格）
   - 类型：枚举；默认："Metro"
-  - 说明：选择通知的显示方式，默认 Metro。Silent（静默）仅保留通知同步，可搭配 Island 的 Sync Status → Notify，仅在灵动岛显示通知；声音和日志按各自设置生效。所有样式均支持 Island 的 Notify 同步。
+  - 说明：选择通知的显示方式，默认 Metro。Silent（静默）仅保留通知同步，可搭配 Island 的 Sync Status → Notify，仅在灵动岛显示通知；声音和日志按各自设置生效；由其他模块产生的弹幕、滚动文字、标题与动作栏按各自设置显示。所有样式均支持 Island 的 Notify 同步。
   - 可选：WinToast（系统通知）；Metro（地铁）；Chatter（弹幕）；Fancy（优美）；MessageBox（消息框）；Silent（静默）
 
 - Notify Translator（通知翻译器）
@@ -175,6 +175,7 @@
 - `Start Position Move Speed Rate` 默认 `1.0`，控制中心与角落之间的位置移动速度倍率。
 
 ## 历史更新
+- 修复 Silent 样式连带隐藏弹幕、滚动文字、标题与动作栏的问题。
 - 修复切换默认音频设备时连续弹出多条相同通知的问题，保留实际切换输入、输出设备时的提醒。
 - 47. 现在 Notification 的 Notify AntiSpam 已默认开启，作用是防止通知刷屏。
 - 50. 为 Notification 添加配置项：

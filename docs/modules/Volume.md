@@ -13,6 +13,7 @@
 
 ## 介绍
 Volume（音量）用于控制系统和进程的音量。
+调节后即时更新显示，过期读数会被丢弃，避免数值短暂回跳。
 滚轮按精确修饰键匹配：Alt 策略仅使用对应的 Alt，任务栏和标题栏策略仅在 Ctrl、Alt、Win、Shift 均松开时响应；其他窗口获得焦点时同样生效，便于与 Bright 的组合键分开设置。
 
 ## 配置项
@@ -61,9 +62,9 @@ Volume（音量）用于控制系统和进程的音量。
  说明：这是选项型配置。默认值 Temp 一般更稳妥；建议按使用场景逐个试用，而不是一次性切换多项。
  可选：Off（关闭）；Temp（临时）；Always（总是）
 - System Volume HUD Style（系统音量HUD风格）
- 类型：枚举；默认："Bottom"
- 说明：这是选项型配置。默认值 Bottom 一般更稳妥；建议按使用场景逐个试用，而不是一次性切换多项。
- 可选：Bottom（底部）；Bottom Big（底部，大号）；Giant（巨型）；Rainbow Giant（彩虹巨型）
+ 类型：枚举；默认：免费版 "Text"，专业版 "Modern (PRO)"
+ 说明：选择系统音量 HUD 的显示样式。Windows 使用系统原生音量浮层，调节系统音量、切换静音或解除静音时弹出；Temp 与 Always 均在调节时显示，位置、外观、停留时长及动画由 Windows 管理，并遵循 Off 和 Hide HUD When Menu On 设置。
+ 可选：Windows（Windows 原生）；Bottom（底部）；Text（文字）；Modern (PRO)（现代，专业版）；iOS（侧边胶囊）；iOS Old（旧版方形）；Bottom Big（底部，大号）；Giant（巨型）；Rainbow Giant（彩虹巨型）
 - Process Volume HUD（进程音量HUD）
  类型：枚举；默认："Temp"
  说明：用于指定模块实际作用对象。建议先对单个目标测试通过，再扩大到多目标，降低误操作风险。

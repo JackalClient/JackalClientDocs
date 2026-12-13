@@ -94,6 +94,7 @@ Date Suffix 将星期放在日期文字后面，使用日期的位置、对齐�
 | --- | --- | --- |
 | X Rate | 0.2 | 时间区域的横向位置比例。 |
 | Y Rate | 0.8 | 时间区域的纵向位置比例。 |
+| Hide In Fullscreen Window | 关闭 | 前台窗口全屏或最大化时自动隐藏 HUD，退出该状态后恢复；HudEditor 编辑时保留显示。 |
 | Hide When Menu On | 开启 | 打开 ClickGUI 时隐藏 HUD。 |
 | Give Way to Mouse | 开启 | 鼠标进入完整显示区域时淡出至 20%；在 HUD 编辑器中不避让。 |
 

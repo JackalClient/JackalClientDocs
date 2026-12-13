@@ -22,6 +22,20 @@
 - 开启 `Sync Live Chatters` 时，ChatBar 同步的是 LiveStream 当前选择的 `Room ID` 中的直播弹幕；切换到别人直播间时，ChatBar 也应跟随该房间，而不是固定同步自己的直播间。
 
 ## 配置项
+
+- Dedicated Font（独立字体）
+  - 类型：布尔；默认：true；归入 Layout 分组。
+  - 说明：为 ChatBar 使用独立字体和字符池，与主界面及 Chatter 分开管理，避免大量聊天字符挤占主字体、导致界面出现问号。支持常规字体与 MSDF 显示，文字、阴影、醒目留言边框及图片替代文字保持一致，换行和宽度随字体适配。关闭后使用全局字体，切换时自动重新排版。
+- Dedicated Font Mode（独立字体模式）
+  - 类型：枚举；默认：Client；开启 Dedicated Font 后显示。
+  - 说明：Client 与客户端主字体使用同一个字体文件，字符池保持独立；Select 使用 Dedicated Select Font 按字体名称选择；Custom 使用 Dedicated Custom Font 指定路径。旧 Legacy 配置自动迁移并保留原字体。
+  - 可选：Client；Select；Custom。
+- Dedicated Select Font（独立字体选择）
+  - 类型：枚举；默认：Google Sans；仅在 Select 模式下显示。
+  - 说明：逐个解析字体文件中的名称，先列出本地 assets 与资源市场已下载的字体，再列出系统字体；同名字体优先使用本地文件。客户端初始化时读取一次，之后使用 `/font updatelist` 手动更新，打开下拉列表时不重新扫描。列表支持 TTF、OTF、TTC、OTC 文件；字体缺失时使用客户端主字体文件，字符池保持独立。
+- Dedicated Custom Font（独立字体自定义路径）
+  - 类型：文本；默认：空字符串；仅在 Custom 模式下显示。
+  - 说明：填写字体文件路径，也可通过文件选择器指定；留空或文件不存在时使用客户端主字体文件，字符池保持独立。
 - 醒目留言卡片的标题独立占一行，上下边框按实际字体与换行后的正文像素宽度生成；调整字号、字体或聊天栏宽度后会重新适配，不使用控制台的字符列数计算边框。
 
 - Remove Blank Lines（自动移除空白行）
@@ -54,6 +68,9 @@
 - Background Shadow Opacity (0~1)（背景阴影不透明度 (0~1)）
   - 类型：数值；默认：0.5f
   - 说明：用于控制透明度。默认值 0.5f 兼顾可见性和遮挡；如果你觉得挡视线可小幅下调，若看不清可小幅上调。
+- Hide In Fullscreen Window（全屏窗口时隐藏）
+  - 类型：布尔；默认：false。
+  - 说明：前台窗口全屏或最大化时自动隐藏 HUD，退出该状态后恢复；HudEditor 编辑时保留显示。
 - Hide When Menu On（菜单打开时不显示）
   - 类型：布尔；默认：true
   - 说明：这是行为开关项。建议先按默认值使用，确认行为符合预期后再逐项启停，避免多个开关同时改动造成排查困难。
@@ -127,6 +144,8 @@
   - 说明：这是数值型配置。默认值 0.5f 通常在稳定性与效果之间做了平衡，建议小步调整并观察实际变化。
 
 ## 历史更新
+- 修复 Select 模式的字体下拉列表只显示原有字体、执行 `/font updatelist` 后仍未更新的问题；可用 `/font parse <path...>` 查看字体内部名称及详细信息。
+- 改善打开配置页和独立字体下拉列表时的卡顿。
 - 23. 为 Download HUD, Chat Bar, Clipboard ESP, Security ESP, Letter Graph 添加 HUD Editor 拖曳。
 - 33. 修复 Chat Bar 在背景关闭时文本超出范围的问题。
 - 63. 【PRO】添加模块：Chat Bar，模拟游戏的聊天栏。

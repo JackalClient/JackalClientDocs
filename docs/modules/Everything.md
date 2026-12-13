@@ -5,6 +5,7 @@ Everything
 
 ## 需求
 - 扩展依赖：Everything SDK（`everything-sdk`），缺失时点击模块下载按钮安装；包含 SDK 1 与 SDK 3 动态库，不包含 Everything 服务本身。
+- 需要手动安装并启动 Everything 软件，SDK 扩展仅提供对接接口。
 - Unsafe：否
 - Malicious：否
 - 需要管理员权限：否
@@ -26,7 +27,7 @@ Everything
 无
 
 ## 备注
-- 如果系统中未安装或未能启动 `Everything.exe`，模块启用会失败并自动回滚。
+- 如果系统中未安装或未能启动 `Everything.exe`，模块启用会失败并自动回滚；报错按当前语言显示，并提示手动安装 Everything 软件。启动后仍未检测到进程时，会提示启动它后重试。
 - 此模块通常作为 `Quick Run`、`/findfile` 等能力的搜索底座使用。
 
 ## 相关命令
