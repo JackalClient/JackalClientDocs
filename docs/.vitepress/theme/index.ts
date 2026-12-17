@@ -10,6 +10,7 @@ import {
 import 'virtual:group-icons.css'
 import '@nolebase/vitepress-plugin-enhanced-readabilities/client/style.css'
 import 'vitepress-theme-teek/theme-chalk/tk-catalogue-page.css'
+import JackalHome from './components/JackalHome.vue'
 import './style.css'
 
 type ArraylistModule = {
@@ -348,6 +349,7 @@ export default {
   extends: TeekTheme,
   Layout: () => h(TeekTheme.Layout, null, {
     'layout-top': () => h(JackalVisualEffects),
+    'home-hero-before': () => h(JackalHome),
     'nav-bar-content-after': () => [h(TkThemeEnhance), h(NolebaseEnhancedReadabilitiesMenu)],
     'nav-screen-content-after': () => h(NolebaseEnhancedReadabilitiesScreenMenu)
   }),

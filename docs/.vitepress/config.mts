@@ -114,9 +114,6 @@ const teekConfig = defineTeekConfig({
   },
   nav: [
     { text: '首页', link: '/' },
-    { text: '快速开始', link: '/quick-start' },
-    { text: '模块介绍', link: '/modules/' },
-    { text: '常见问题', link: '/faq' },
     { text: '官网', link: 'https://www.wormwake.com/jackalclient/' }
   ],
   sidebar: {
